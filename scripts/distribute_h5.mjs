@@ -2,7 +2,7 @@
 import { cp, mkdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 
-const src = process.argv[2] ?? "../dsh-java-desktop/dist";
+const src = process.argv[2] ?? "../dsh-desktop/dist";
 const targets = [process.argv[3] ?? "h5-dist", process.argv[4] ?? "harmony/entry/src/main/resources/rawfile/h5"].filter(Boolean);
 
 for (const target of targets) {

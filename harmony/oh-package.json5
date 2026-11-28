@@ -1,6 +1,6 @@
 {
   "modelVersion": "5.0.0",
-  "description": "DSH Java Mobile HarmonyOS shell",
+  "description": "DSH Mobile HarmonyOS shell",
   "dependencies": {},
   "devDependencies": {}
 }

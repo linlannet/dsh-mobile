@@ -2,7 +2,7 @@
 
 > 文档类型：需求规格说明（Spec，第一阶段产物）
 > 特性标识：`mobile_app_evolution`
-> 基线工程：`dsh-java-desktop`（0.2.2，Tauri 2 + React 19）、`dsh-java`（0.2.2，Spring Boot）、`dsh-java-mobile`（KMP + Kuikly，含 `androidApp` / `iosApp` / `ohosApp`）
+> 基线工程：`dsh-desktop`（0.2.2，Tauri 2 + React 19）、`dsh-java`（0.2.2，Spring Boot）、`dsh-mobile`（KMP + Kuikly，含 `androidApp` / `iosApp` / `ohosApp`）
 > 状态：已按 2026-11-04 平台决策修订，待评审（P0）
 
 ## 平台决策（2026-11-04，用户已确认，不得回退）
@@ -22,12 +22,12 @@
 > **决策效力**：
 > 1. 本文档后续所有章节（平台矩阵、适配层、验收标准、演进路线）均以本决策为前提；任何相反提案视为范围外变更，须重开决策。
 > 2. 该决策**只固化"用什么壳"**，不固化"桥怎么实现、签名怎么配、产物怎么分发"；后者列入 7.2 待确认事项。
-> 3. 四端 Web 层（desktop / Android / iOS / HarmonyOS）的**唯一事实源**为 `dsh-java-desktop` 的 React 工程；**禁止 fork 一份移动端专用 React 工程**（详见 5.9）。
+> 3. 四端 Web 层（desktop / Android / iOS / HarmonyOS）的**唯一事实源**为 `dsh-desktop` 的 React 工程；**禁止 fork 一份移动端专用 React 工程**（详见 5.9）。
 
 > **取代声明（重要）**
-> 本文档**取代** `docs/specs/mobile_debug/spec.md` 中"mobile 应采用 B 方案（REST + SSE 直连 dsh-java :8090）替换 Harness JSON-RPC + WebSocket"的技术前提。
-> 新的前提是：**以 `dsh-java-desktop` 已验证的"壳 + React UI + 可连接 Agent Runtime"技术路径为基线进行演进，最终让同一套能力落到手机 App（以及小程序）**，形成类似 WorkBuddy 的「desktop 桌面端 + App + 小程序」多端形态。
-> `mobile_debug/spec.md` 中关于"调试维度、构建现状、契约基线事实"的描述仍可作为事实参考，但其技术路线结论不再有效。
+> 本文档 **取代** `docs/specs/mobile_debug/spec.md` 中"mobile 应采用 B 方案（REST + SSE 直连 dsh-java :8090）替换 Harness JSON-RPC + WebSocket"的技术前提。
+> 新的前提是： **以 `dsh-desktop` 已验证的"壳 + React UI + 可连接 Agent Runtime"技术路径为基线进行演进，最终让同一套能力落到手机 App（以及小程序）**，形成类似 WorkBuddy 的「desktop 桌面端 + App + 小程序」多端形态。
+> `../0.2.1/debug_spec.md` 中关于"调试维度、构建现状、契约基线事实"的描述仍可作为事实参考，但其技术路线结论不再有效。
 
 ---
 
@@ -39,13 +39,13 @@
 
 ## 1.2 核心输入
 
-1. **desktop 存量资产**：来源为 `dsh-java-desktop`，内容为 React 19 前端（`src/`，约 2.1 万行 TS/TSX）、Tauri 2 Rust 壳（`src-tauri/src/lib.rs`，1890 行、26 个已注册命令）、构建与发布脚本、移动端图标资产（`src-tauri/icons/android`、`icons/ios`）。
+1. **desktop 存量资产**：来源为 `dsh-desktop`，内容为 React 19 前端（`src/`，约 2.1 万行 TS/TSX）、Tauri 2 Rust 壳（`src-tauri/src/lib.rs`，1890 行、26 个已注册命令）、构建与发布脚本、移动端图标资产（`src-tauri/icons/android`、`icons/ios`）。
 2. **Agent Runtime 服务**：来源为 `dsh-java`（内嵌 `dsh-java-app.jar` 或独立部署），内容为 REST（`/api/agent/*`、`/api/harness/*`、`/api/digital-humans`、`/api/collaboration`）与 SSE（`POST /api/agent/stream`、`/api/collaboration/rooms/{roomId}/events/stream`）接口。
-3. **客户端契约 v1**：来源为 `dsh-java/docs/spec/0.2.2/contract`，内容为接口映射表、事件流规范、领域模型映射与 7 份 canonical fixtures。
-4. **mobile 存量资产**：来源为 `dsh-java-mobile`，内容为 KMP `shared`（约 1.58 万行 Kotlin）、Kuikly 页面栈、Android/iOS/OHOS 三个宿主、SSH 隧道与扫码 Relay 通道、安全存储与网络状态管理。
+3. **客户端契约 v1**：来源为 `../../../dsh-java/docs/spec/0.2.2/contract`，内容为接口映射表、事件流规范、领域模型映射与 7 份 canonical fixtures。
+4. **mobile 存量资产**：来源为 `dsh-mobile`，内容为 KMP `shared`（约 1.58 万行 Kotlin）、Kuikly 页面栈、Android/iOS/OHOS 三个宿主、SSH 隧道与扫码 Relay 通道、安全存储与网络状态管理。
 5. **用户连接意图**：来源为终端用户，内容为"连接哪一台 Agent"（本机桌面端、局域网自建、云端部署）及其鉴权凭据。
 6. **平台矩阵决策**：来源为项目负责人，内容为 2026-11-04 固化的平台技术栈决策（Android/iOS 用 Tauri 2 Mobile，HarmonyOS 用 ArkTS 壳 + ArkWeb 加载同一份 H5 产物）、支持范围、发布渠道、包体与合规要求。
-7. **同一份 H5 构建产物**：来源为 `dsh-java-desktop` 的构建流水线，内容为可脱离 Tauri 运行时独立加载的 React 产物（HTML/JS/CSS/静态资源）及其内容哈希、构建提交与契约版本标识。
+7. **同一份 H5 构建产物**：来源为 `dsh-desktop` 的构建流水线，内容为可脱离 Tauri 运行时独立加载的 React 产物（HTML/JS/CSS/静态资源）及其内容哈希、构建提交与契约版本标识。
 
 ## 1.3 核心输出
 
@@ -53,7 +53,7 @@
 2. **技术路径决策**：面向架构评审，内容为候选壳层方案的对比矩阵、推荐结论与切换条件。
 3. **Agent 承载方案**：面向研发与运维，内容为 Agent Runtime 在近场、云侧、端侧的可行性与推荐路径，以及"移动端不承载 JVM"的明确约束。
 4. **演进路线与阶段出口**：面向项目管理，内容为分阶段任务、依赖关系、每阶段验收标准。
-5. **存量资产处置结论**：面向研发，内容为 `dsh-java-mobile` 各模块"保留 / 改造 / 冻结 / 废弃"的判定依据。
+5. **存量资产处置结论**：面向研发，内容为 `dsh-mobile` 各模块"保留 / 改造 / 冻结 / 废弃"的判定依据。
 6. **能力裁剪矩阵**：面向产品与测试，内容为桌面端、Android、iOS、HarmonyOS、小程序的功能可用性矩阵与降级表现。
 7. **平台矩阵与产物形态定义**：面向研发与发布，内容为每端的技术栈、壳层形态、构建产物、分发渠道、支持范围与共用 H5 产物的校验方式。
 
@@ -136,7 +136,7 @@
 : 指客户端与 Agent 之间数据形状的版本标识，当前为 `1`，变更需先改 fixtures 再升版本。
 
 **同一份 H5 产物（Single H5 Artifact）**
-: 指由 `dsh-java-desktop` 的 React 工程一次性构建、可被 desktop / Android / iOS / HarmonyOS 共同加载的静态资源集合（HTML、JS、CSS、图标与字体等）。
+: 指由 `dsh-desktop` 的 React 工程一次性构建、可被 desktop / Android / iOS / HarmonyOS 共同加载的静态资源集合（HTML、JS、CSS、图标与字体等）。
 : 备注：产物内不得包含"仅移动端可用"的分支版本；端差异只能通过运行时能力探测与适配层实现注入。
 
 **H5 宿主（H5 Host）**
@@ -292,7 +292,7 @@ CLOUD --> AGENT : 反向代理
 3. 移动端最低系统版本：Android 8.0（API 26）及以上、iOS 15.0 及以上；低于下限必须给出明确不支持提示。
 4. 小程序必须声明支持的基础库最低版本，并在低版本上提供降级页面。
 5. 多端版本发布必须遵循"先服务端兼容、再客户端放量"的顺序；服务端不得依赖某一端的新版本才能工作。
-6. 既有 `dsh-java-mobile` 用户的连接配置与本地缓存不得在未提示的情况下被清除；迁移必须提供一次性说明。
+6. 既有 `dsh-mobile` 用户的连接配置与本地缓存不得在未提示的情况下被清除；迁移必须提供一次性说明。
 7. HarmonyOS 最低支持版本为 HarmonyOS NEXT（API 12 / 5.0.0）及以上；低于下限必须给出明确不支持提示，不得安装后白屏。
 8. Android/iOS 采用 Tauri 2 Mobile 的最低系统版本保持 Android 8.0（API 26）与 iOS 15.0；壳升级不得抬高该下限，除非同步更新能力裁剪矩阵与发布说明。
 9. 同一份 H5 产物必须兼容四个宿主的 Web 内核基线（Chromium 内核基线 + WKWebView 基线）；引入新 Web 特性时必须提供能力探测与降级路径，不得以"桌面可用"作为唯一验证依据。
@@ -925,7 +925,7 @@ DEV -> FLAG : 异常时关闭开关/回滚
 
 ### 5.9.1 业务规则
 
-1. **必须一次构建、四处消费**：H5 产物必须由 `dsh-java-desktop` 的 React 工程在发布流水线中构建一次，分别内嵌到 desktop、Android、iOS、HarmonyOS 的安装包；禁止为任一端单独执行"移动端构建"或维护独立分支产物。
+1. **必须一次构建、四处消费**：H5 产物必须由 `dsh-desktop` 的 React 工程在发布流水线中构建一次，分别内嵌到 desktop、Android、iOS、HarmonyOS 的安装包；禁止为任一端单独执行"移动端构建"或维护独立分支产物。
    a. 验收条件：对比四个宿主内嵌资源的内容哈希 → 完全一致；构建日志显示只有一次前端构建任务。
 2. **产物清单必须固定且可审计**：产物至少包含入口 HTML、脚本、样式、字体与图标、静态图片；必须排除 sourcemap、测试夹具、开发期调试开关与任何本地绝对路径。
    a. 验收条件：解包检查 → 清单与预期一致，无 `.map`、无 `/Users/...` 类路径、无测试数据。
@@ -1318,10 +1318,10 @@ SHELL -> H5 : 生命周期事件（先对账）
 7. dsh-java 提供 `/api/agent/stream`（SSE，15s keepalive）、`/api/harness/console/sessions`、`/api/harness/config/effective`、`/api/agent/workspaces`、审批/提问 pending 与 resolve/answer、数字人、协作房间事件流等接口；响应统一为 `{code, info, data}` 信封。
 8. dsh-java 已具备 Docker 部署能力（`Dockerfile`、`dsh-java-release` 启动脚本），云侧承载可行；当前未配置 TLS，公网接入需要反向代理或网关补齐。
 9. 客户端契约 v1 已定义 desktop/mobile 共用的接口映射、事件名、领域模型与 fixtures；`contractVersion = 1` 为当前唯一版本。
-10. `dsh-java-mobile` 当前为 KMP + Kuikly，约 1.58 万行共享 Kotlin，页面以 `DshHomePage`（3287 行）、`DshConnectionSetupPage`、`DshWebViewPage` 为主；传输仍为 DeepSeek Harness JSON-RPC + WebSocket（默认 3080），不具备连接 dsh-java 的能力。
-11. `dsh-java-mobile` 已实现 Android/iOS 的 SSH 端口转发（目标端口可配置）、扫码 Relay、安全存储、前台服务与网络切换处理，可作为"远端连接"资产复用。
-12. `dsh-java-mobile` 的 `settings.gradle.kts` 声明了 `h5App`、`miniApp`，但目录不存在；Kuikly 官方支持 Web/小程序（Beta），可作为小程序过渡方案。
-13. `dsh-java-mobile` 的 Android 清单已允许 cleartext（`cleartextTrafficPermitted=true`），公网场景必须改为仅 HTTPS。
+10. `dsh-mobile` 当前为 KMP + Kuikly，约 1.58 万行共享 Kotlin，页面以 `DshHomePage`（3287 行）、`DshConnectionSetupPage`、`DshWebViewPage` 为主；传输仍为 DeepSeek Harness JSON-RPC + WebSocket（默认 3080），不具备连接 dsh-java 的能力。
+11. `dsh-mobile` 已实现 Android/iOS 的 SSH 端口转发（目标端口可配置）、扫码 Relay、安全存储、前台服务与网络切换处理，可作为"远端连接"资产复用。
+12. `dsh-mobile` 的 `settings.gradle.kts` 声明了 `h5App`、`miniApp`，但目录不存在；Kuikly 官方支持 Web/小程序（Beta），可作为小程序过渡方案。
+13. `dsh-mobile` 的 Android 清单已允许 cleartext（`cleartextTrafficPermitted=true`），公网场景必须改为仅 HTTPS。
 14. desktop 的 `dist/index.html` 以绝对路径引用 `/assets/index-*.js`、`/assets/index-*.css` 与 `/dsh-icon.png`（Vite 默认基址为 `/`）。这意味着当前产物**不能直接在非站点根路径下加载**；鸿蒙 `rawfile`、自定义 scheme 或子路径托管均会 404，必须改为相对基址或等价方案。这是"同一份 H5 产物"落地的首要阻塞点。
 15. desktop 前端**没有路由库**（无 `react-router`，无 `pushState/replaceState`），页面切换由应用状态驱动，属单页应用。因此"HarmonyOS 需 history 还是 hash 路由"当前不构成阻塞；但若未来引入路由，必须使用 hash 或相对基址，禁止依赖服务端 history 回退。
 16. dsh-java 的 CORS 配置为 `allowedOriginPatterns("*")`、`allowedMethods` 含 `POST/OPTIONS`、`allowedHeaders("*")`、`exposedHeaders("*")`、`allowCredentials(false)`。鉴权使用 `X-API-Key` 或 `Authorization: Bearer` 请求头，**不依赖 Cookie**。结论：纯 H5 跨源 `fetch` 在协议层可行；`allowCredentials(false)` 也意味着无法使用 Cookie 会话，符合现有鉴权形态。
@@ -1331,7 +1331,7 @@ SHELL -> H5 : 生命周期事件（先对账）
 20. `ohosApp` 当前**没有任何 ArkWeb `Web` 组件使用**，入口为 Kuikly 页面容器（`Index.ets`）；已声明 `INTERNET`、`GET_NETWORK_INFO`、`GET_WIFI_INFO`、`CAMERA` 权限，`network_config.json` 允许明文流量，`compatibleSdkVersion = 5.0.0(12)`（HarmonyOS NEXT API 12）。这意味着鸿蒙 Web 容器与桥均为**新建**，不是改造既有页面。
 21. `androidApp` 已具备 SSH 隧道、Relay、扫码、WebSocket 模块与安全存储；`iosApp` 已具备 Keychain、SSH、Relay、扫码与本地网络权限声明；`ohosApp` 具备 SSH Key 存储、Relay 运行时等原生模块。这些是**原生能力实现的参考资产**，可迁移到 Tauri 插件或 ArkTS 桥，但其 Kuikly 页面不属于主线 UI。
 22. dsh-java 的 `src/main/resources/static` 当前托管的是**旧版 Web 控制台**（`app.js`/`app.css`/`index.html`），不是 React `dist`；若要采用"Agent 同源托管 H5"的分发模式，需要新增产物托管与入口路由（属设计层工作，不在本阶段展开）。
-23. `dsh-java-mobile` 的 `settings.gradle.kts` 声明了 `h5App`、`miniApp` 模块但目录不存在，属于无效声明；不应作为"已有 H5 能力"的证据。
+23. `dsh-mobile` 的 `settings.gradle.kts` 声明了 `h5App`、`miniApp` 模块但目录不存在，属于无效声明；不应作为"已有 H5 能力"的证据。
 24. desktop 前端大量使用 `localStorage`（30 余处、`dsh-*` 键），承载界面偏好、草稿、会话缓存与排序等状态。鸿蒙 Web 容器必须启用 DOM 存储且允许持久化，否则这些状态会丢失；但凭据类数据不得依赖该存储。
 25. desktop 的 Rust 依赖包含 `tauri-plugin-updater`、`tauri-plugin-process`、`rfd`、`notify-rust`，其中更新器、`rfd` 文件对话框与 `notify-rust` 为桌面专属；移动端必须替换实现或标记 `UNSUPPORTED`，不能直接复用。
 26. 现有 `tauri-plugin-http` 的角色是"原生 fetch 失败后的 IPC 转发回退"（`http.ts` 按源记忆 60 秒）。在纯 H5 环境中该插件不存在，适配层必须提供"无插件"路径；Tauri 移动端是否保留该回退需实测混合内容策略后决定。
@@ -1372,7 +1372,7 @@ SHELL -> H5 : 生命周期事件（先对账）
 6. **小程序平台限制风险**：域名白名单、包体限制、后台长连接限制可能导致流式体验与 App 不一致。
 7. **契约漂移风险**：mobile 当前内嵌 fixtures 镜像为手写副本，升级 `contractVersion` 时容易漏同步；必须改为单一事实源校验。
 8. **并发写冲突风险**：同一会话多端同时写入可能导致消息交错或重复；单写多读策略需要在服务端有明确实现，不能仅靠客户端自律。
-9. **存量用户迁移风险**：`dsh-java-mobile` 用户已有 Relay/SSH 配置与本地缓存，切换到新壳后若处理不当会造成"数据消失"感知。
+9. **存量用户迁移风险**：`dsh-mobile` 用户已有 Relay/SSH 配置与本地缓存，切换到新壳后若处理不当会造成"数据消失"感知。
 10. **鸿蒙 Web 容器能力差异风险**：ArkWeb 对 POST SSE、下载、文件选择、自定义 scheme 的行为与桌面 Chromium 不完全一致；若未在 P0 实测即进入开发，可能在 P6 集中暴露，导致返工或被迫引入原生页面（违反"不引入第二套 UI 栈"）。
 11. **单一产物被"好心"分叉风险**：为绕过鸿蒙差异而复制一份 React 工程或按端打补丁，是本次决策最大破坏点；必须用构建哈希校验与仓库扫描强约束。
 12. **原生桥攻击面风险**：桥若暴露通用能力（读写任意路径、执行命令、动态执行脚本），等同于把系统权限交给页面；必须白名单化、版本化、最小化。
@@ -1394,9 +1394,9 @@ SHELL -> H5 : 生命周期事件（先对账）
 6. 产出**Agent Runtime 承载方案**，明确"移动端不内嵌 JVM"的边界，给出近场、云侧、局域网自建、端侧实验四类方案的可行性与推荐顺序。
 7. 产出**多端共享边界**，明确 desktop / Android / iOS / HarmonyOS / 小程序共享什么、差异化什么，并给出可执行的能力裁剪矩阵。
 8. 产出**分阶段演进路线**，每阶段包含目标、主要工作、前置依赖、出口标准与回滚点；鸿蒙阶段单列为 P6，可与 iOS（P5）并行。
-9. 产出**与 `dsh-java-mobile` 既有资产的关系判定**，逐模块标注"保留 / 改造 / 冻结 / 废弃"，并说明理由（见附录 E）。
+9. 产出**与 `dsh-mobile` 既有资产的关系判定**，逐模块标注"保留 / 改造 / 冻结 / 废弃"，并说明理由（见附录 E）。
 10. 产出**待确认事项清单**，每项包含影响范围与默认建议，供项目负责人决策；已由平台决策关闭的事项不得再列为待确认。
-11. 文档中显式标注"取代 `mobile_debug/spec.md` 中直连 dsh-java 的技术前提"，避免后续设计与实现引用失效结论。
+11. 文档中显式标注"取代 `../0.2.1/debug_spec.md` 中直连 dsh-java 的技术前提"，避免后续设计与实现引用失效结论。
 12. 产出**事实核验清单**，至少覆盖：`@tauri-apps` 依赖文件与处数、`lib.rs` 命令数量与分类、CORS/SSE/鉴权形态、`dist` 路径引用、前端路由形态、`ohosApp` 现状与权限、存量宿主资产清单。
 
 ---
@@ -1494,7 +1494,7 @@ SHELL -> H5 : 生命周期事件（先对账）
 | `git.branch` / `branches` / `switch` / `changes` / `diff` | 工作区版本信息 | 15s | 是 | A | N | N | N | N | 移动端隐藏入口，提示在桌面操作 |
 | `diagnostics.export` | 导出脱敏诊断包 | 用户操作 | 是 | A | A | A | A | D | 不可导出时展示可复制摘要 |
 
-# 附录 E：`dsh-java-mobile` 存量资产处置矩阵
+# 附录 E：`dsh-mobile` 存量资产处置矩阵
 
 | 资产 | 位置 | 处置 | 理由与去向 |
 | --- | --- | --- | --- |
@@ -1511,8 +1511,8 @@ SHELL -> H5 : 生命周期事件（先对账）
 | Android 明文配置 | `network_security_config.xml` | **改造** | 公网仅 HTTPS；明文仅限内网，需与 `transport` 策略一致 |
 | iOS ATS/本地网络声明 | `Info.plist` | **改造** | 保留本地网络用途说明；按审核要求收紧 ATS，禁止无限放开 |
 | `h5App` / `miniApp` 声明 | `settings.gradle.kts` | **移除或标注无效** | 目录不存在，避免误判为已有 H5 能力 |
-| Tauri 移动图标与入口 | `dsh-java-desktop/src-tauri/icons`、`mobile_entry_point` | **复用** | Android/iOS 壳直接使用 |
-| `mobile_debug/spec.md` | `docs/specs/mobile_debug` | **保留为事实参考** | 其"直连 dsh-java"技术结论已被本文取代 |
+| Tauri 移动图标与入口 | `../../../dsh-desktop/src-tauri/icons`、`mobile_entry_point` | **复用** | Android/iOS 壳直接使用 |
+| `../0.2.1/debug_spec.md` | `docs/specs/mobile_debug` | **保留为事实参考** | 其"直连 dsh-java"技术结论已被本文取代 |
 
 # 附录 F：HarmonyOS 壳验收清单（方案 1）
 

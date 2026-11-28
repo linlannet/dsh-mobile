@@ -6,7 +6,7 @@
 - 完整产物（gzip）：约 1.35 MB（限额 4 MB，通过）
 - 未压缩总字节：约 4.32 MB
 
-> 具体数值以 `node scripts/check_h5_size.mjs ../dsh-java-desktop/dist` 实时输出为准。
+> 具体数值以 `node scripts/check_h5_size.mjs ../dsh-desktop/dist` 实时输出为准。
 
 ## 已做优化
 

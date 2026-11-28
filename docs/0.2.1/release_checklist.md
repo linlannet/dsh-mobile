@@ -4,7 +4,7 @@
 
 | 检查项 | 命令/证据 | 通过标准 |
 | --- | --- | --- |
-| 前端构建唯一 | `dsh-java-desktop: npm run build` | 一次构建，产物唯一 |
+| 前端构建唯一 | `dsh-desktop: npm run build` | 一次构建，产物唯一 |
 | 产物元数据 | `node scripts/gen_artifact_meta.mjs dist` | `artifact_meta.json` 生成 |
 | 产物检查 | `node scripts/check_h5_artifact.mjs` | 无绝对路径/file:// |
 | 体积门禁 | `node scripts/check_h5_size.mjs` | 首屏 ≤1MB(gzip)、完整 ≤4MB(gzip) |

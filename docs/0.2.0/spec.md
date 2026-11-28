@@ -1,14 +1,14 @@
-# DSH Java Mobile v0.2.0 需求规格
+# DSH Mobile v0.2.0 需求规格
 
 > 版本：`v0.2.0` | 基线：`v0.1.0` | 主线：多端壳与"同一份 H5 产物"落地 | 发布日期：2026-11-08
 >
-> 本规格定义 `dsh-java-mobile` 在 v0.2.0 范围内的全部需求。事实来源为：本仓库实际代码与脚本（`src-tauri/`、`harmony/`、`miniapp/`、`scripts/`）、`docs/specs/mobile_app_evolution/spec.md`（多端演进总规格）、`CHANGELOG.md` 与 `../dsh-java-desktop` 0.2.2 产物。
+> 本规格定义 `dsh-mobile` 在 v0.2.0 范围内的全部需求。事实来源为：本仓库实际代码与脚本（`src-tauri/`、`harmony/`、`miniapp/`、`scripts/`）、`docs/specs/mobile_app_evolution/spec.md`（多端演进总规格）、`CHANGELOG.md` 与 `../dsh-desktop` 0.2.2 产物。
 >
-> **版本范围声明**：v0.2.0 四件套统一归档于 `docs/0.2.0/`，分别为 `spec.md`（本需求规格）、`design.md`（技术方案）、`tasks.md`（任务清单）、`release-v0.2.0-development-notes.md`（开发说明）。iOS 工具链配置指南见同目录 `XCode.md`。
+> **版本范围声明**：v0.2.0 四件套统一归档于 `docs/0.2.0/`，分别为 `debug_spec.md`（本需求规格）、`design.md`（技术方案）、`tasks.md`（任务清单）、`release-v0.2.0-development-notes.md`（开发说明）。iOS 工具链配置指南见同目录 `XCode.md`。
 >
-> **依赖新增声明**：v0.2.0 **不新增第三方依赖**。壳层仅使用 Tauri 2 官方插件（`http`、`clipboard-manager`、`notification`、`deep-link`、`os`）；鸿蒙壳仅使用系统 Kit；小程序仅使用 Taro 4 既有依赖。**不新增 Maven 模块，不内嵌 JRE/JAR**。
+> **依赖新增声明**：v0.2.0 **不新增第三方依赖**。壳层仅使用 Tauri 2 官方插件（`http`、`clipboard-manager`、`notification`、`deep-link`、`os`）；鸿蒙壳仅使用系统 Kit；小程序仅使用 Taro 4 既有依赖。 **不新增 Maven 模块，不内嵌 JRE/JAR**。
 >
-> **命名隔离声明**：本仓库是**多端壳工程**，不承载 React 业务源码。UI 事实源为 `../dsh-java-desktop`；本仓库只承载壳层、原生桥、构建脚本与产物消费。禁止在本仓库新建第二个 React 业务入口。
+> **命名隔离声明**：本仓库是 **多端壳工程**，不承载 React 业务源码。UI 事实源为 `../dsh-desktop`；本仓库只承载壳层、原生桥、构建脚本与产物消费。禁止在本仓库新建第二个 React 业务入口。
 >
 > **本阶段边界**：本文档只定义"做什么（What）"与验收标准，不含类签名、算法与部署实现等"怎么做（How）"细节；实现细节见 `design.md`，任务拆分见 `tasks.md`。
 
@@ -18,11 +18,11 @@
 
 ## 1.1 核心职责
 
-本组件负责把 `dsh-java-desktop` 已验证的「壳层 + React 业务界面 + 可连接 Agent Runtime」路径交付到移动端与小程序：**一次构建 H5 产物，由 Android、iOS、HarmonyOS、小程序四个宿主各自消费**，壳层差异化，业务 UI 不分叉。
+本组件负责把 `dsh-desktop` 已验证的「壳层 + React 业务界面 + 可连接 Agent Runtime」路径交付到移动端与小程序：**一次构建 H5 产物，由 Android、iOS、HarmonyOS、小程序四个宿主各自消费**，壳层差异化，业务 UI 不分叉。
 
 ## 1.2 核心输入
 
-1. **desktop H5 产物**：`../dsh-java-desktop/dist`（React 19 + Vite），含 `index.html`、`assets/*`、`dsh-icon.png` 与 `artifact_meta.json`。
+1. **desktop H5 产物**：`../dsh-desktop/dist`（React 19 + Vite），含 `index.html`、`assets/*`、`dsh-icon.png` 与 `artifact_meta.json`。
 2. **客户端契约 v1**：`../dsh-java/docs/spec/0.2.2/contract/`，含接口映射、事件流规范与 7 份 canonical fixtures（`contractVersion=1`）。
 3. **Agent 承载点**：桌面端托管的 Agent（回环/局域网）、局域网自建服务、云侧 HTTPS 服务；移动端不内嵌 Agent。
 4. **配对凭据**：桌面端生成的短码/二维码、服务端一次性签发的设备凭据。
@@ -40,7 +40,7 @@
 
 本组件**不负责**：
 
-1. **React 业务 UI 开发**：页面、组件、状态管理、协议 SDK 全部位于 `dsh-java-desktop`；本仓库只消费构建产物。
+1. **React 业务 UI 开发**：页面、组件、状态管理、协议 SDK 全部位于 `dsh-desktop`；本仓库只消费构建产物。
 2. **Agent 运行期**：模型调用、工具执行、审批、会话存储由 `dsh-java` 与桌面托管进程负责；移动端不内嵌 JRE、不打包 Agent。
 3. **Git 能力**：移动壳不注册桌面端 Git 五件套命令，`git` 能力域在移动端为 `NONE`，入口隐藏。
 4. **服务端协议演进**：移动端只按 `contractVersion=1` 消费；服务端破坏性变更须另开版本，不在本仓库内改协议。
@@ -53,7 +53,7 @@
 
 | 术语 | 定义 |
 | --- | --- |
-| H5 产物 | `dsh-java-desktop` 构建出的静态前端包，含内容哈希与契约版本，是四端唯一 UI 事实源 |
+| H5 产物 | `dsh-desktop` 构建出的静态前端包，含内容哈希与契约版本，是四端唯一 UI 事实源 |
 | 宿主（Host） | 承载 H5 产物的壳：Android、iOS、HarmonyOS、小程序 |
 | 壳（Shell） | 宿主侧原生工程与桥接层，不含业务规则 |
 | 能力域 / 能力契约 | 业务层可依赖的原生能力接口集合，共 14 域 29 方法 |
@@ -84,7 +84,7 @@
 
 | 系统 | 交互 |
 | --- | --- |
-| `dsh-java-desktop` | 提供 H5 产物与配对 UI；作为本仓库 UI 事实源 |
+| `dsh-desktop` | 提供 H5 产物与配对 UI；作为本仓库 UI 事实源 |
 | `dsh-java`（Agent Runtime） | 提供 REST/SSE、配对码与设备凭据接口 |
 | 应用商店 / TestFlight / AGC / 微信平台 | 分发、签名、灰度与审核 |
 | 系统安全存储 | Android Keystore/EncryptedSharedPreferences、iOS Keychain、鸿蒙系统安全存储 |
@@ -98,7 +98,7 @@ actor 用户
 participant "移动端壳\n(Android/iOS/HarmonyOS/小程序)" as SHELL
 participant "H5 产物\n(desktop 构建)" as H5
 participant "Agent Runtime\n(dsh-java)" as AGENT
-participant "桌面端\ndsh-java-desktop" as DESK
+participant "桌面端\ndsh-desktop" as DESK
 
 DESK -> AGENT : 开启移动访问 + 生成配对码
 用户 -> SHELL : 安装并启动
@@ -121,7 +121,7 @@ SHELL -> AGENT : 健康检查 / 会话 / 流式对话
 1. 移动 App 冷启动到"可操作界面"（可发起连接或进入上次会话）在中端机型上不得超过 2.5 秒。
    a. 验收条件：真机冷启动 3 次取中位数 ≤ 2.5s，证据归档。
 2. 首屏关键资源（gzip）≤ 1 MB，完整产物（gzip）≤ 4 MB。
-   a. 验收条件：`node scripts/check_h5_size.mjs ../dsh-java-desktop/dist` 退出码 0。
+   a. 验收条件：`node scripts/check_h5_size.mjs ../dsh-desktop/dist` 退出码 0。
 3. 鸿蒙壳冷启动到"H5 首屏可交互"不得超过 3.0 秒，其中 Web 容器创建到首屏渲染 ≤ 1.5 秒。
    a. 验收条件：DevEco 真机冷启动录屏与时间戳。
 4. 安装包体积：Android ≤ 30 MB、iOS ≤ 45 MB、HAP ≤ 40 MB、小程序主包 ≤ 2 MB / 总包 ≤ 20 MB。

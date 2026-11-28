@@ -13,8 +13,8 @@ jobs:
       - name: Checkout mobile
         uses: actions/checkout@v4
         with:
-          repository: linlannet/dsh-java-mobile
-          path: dsh-java-mobile
+          repository: linlannet/dsh-mobile
+          path: dsh-mobile
 
       - name: 下载 H5 制品
         uses: actions/download-artifact@v4
@@ -24,11 +24,11 @@ jobs:
 
       - name: 投递 H5 到 rawfile
         run: |
-          rm -rf dsh-java-mobile/harmony/entry/src/main/resources/rawfile/h5
-          cp -R artifact/dsh-java-desktop/dist dsh-java-mobile/harmony/entry/src/main/resources/rawfile/h5
+          rm -rf dsh-mobile/harmony/entry/src/main/resources/rawfile/h5
+          cp -R artifact/dsh-desktop/dist dsh-mobile/harmony/entry/src/main/resources/rawfile/h5
 
       - name: 构建 HAP
-        working-directory: dsh-java-mobile/harmony
+        working-directory: dsh-mobile/harmony
         env:
           HARMONY_SIGNING_CONFIG: ${{ secrets.HARMONY_SIGNING_CONFIG }}
         run: |
@@ -41,7 +41,7 @@ jobs:
       - name: 包体检查（HAP ≤ 40MB）
         run: |
           set -e
-          find dsh-java-mobile/harmony -name "*.hap" | while read -r f; do
+          find dsh-mobile/harmony -name "*.hap" | while read -r f; do
             size=$(stat -c%s "$f")
             echo "$f: $size bytes"
             if [ "$size" -gt 41943040 ]; then
@@ -54,5 +54,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: harmony-package
-          path: dsh-java-mobile/harmony/entry/build/**/*.hap
+          path: dsh-mobile/harmony/entry/build/**/*.hap
           if-no-files-found: warn

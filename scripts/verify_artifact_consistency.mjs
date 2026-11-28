@@ -2,7 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 
-const baseline_path = process.argv[2] ?? "../dsh-java-desktop/dist/artifact_meta.json";
+const baseline_path = process.argv[2] ?? "../dsh-desktop/dist/artifact_meta.json";
 const archives = process.argv.slice(3);
 
 const baseline = JSON.parse(await readFile(baseline_path, "utf8"));

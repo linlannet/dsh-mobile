@@ -1,10 +1,10 @@
-# DSH Java Mobile v0.2.0 实现方案文档
+# DSH Mobile v0.2.0 实现方案文档
 
 > 版本：`v0.2.0` | 基线：`v0.1.0` | 主线：多端壳与"同一份 H5 产物"落地 | 架构：多端壳工程（Tauri 2 Mobile / ArkTS + ArkWeb / Taro 4），不承载 React 业务源码
 >
 > 本文档承接 `docs/0.2.0/spec.md`，描述 v0.2.0 的"怎么做（How）"。事实基线为仓库实际代码：`src-tauri/`（共享 Rust 壳）、`harmony/`（ArkTS 壳）、`miniapp/`（Taro 壳）、`scripts/`（12 个构建与门禁脚本）、`h5-dist/` 与 `harmony/entry/src/main/resources/rawfile/h5/`（同一份产物）。
 >
-> **架构约束（强制）**：UI 事实源在 `../dsh-java-desktop`；本仓库不新增 React 业务入口；壳层不含业务规则；四端共享 `contractVersion=1` 与 `bridge_version=1`。
+> **架构约束（强制）**：UI 事实源在 `../dsh-desktop`；本仓库不新增 React 业务入口；壳层不含业务规则；四端共享 `contractVersion=1` 与 `bridge_version=1`。
 >
 > **v0.2.0 定位**：完成"产物流水线 + 共享壳骨架 + 平台契约 + 配对/连接 + 工程回归"；Android/iOS 真机闭环与鸿蒙六项实测列为后续里程碑（见 `tasks.md` 与 spec §7.4）。
 
@@ -84,12 +84,12 @@
 现有脚本链已验证可执行：
 
 ```bash
-node scripts/gen_artifact_meta.mjs ../dsh-java-desktop/dist
-node scripts/check_h5_artifact.mjs ../dsh-java-desktop/dist
-node scripts/check_h5_size.mjs ../dsh-java-desktop/dist
-node scripts/check_h5_security.mjs ../dsh-java-desktop/dist
-node scripts/h5_offline_check.mjs ../dsh-java-desktop/dist
-node scripts/distribute_h5.mjs ../dsh-java-desktop/dist
+node scripts/gen_artifact_meta.mjs ../dsh-desktop/dist
+node scripts/check_h5_artifact.mjs ../dsh-desktop/dist
+node scripts/check_h5_size.mjs ../dsh-desktop/dist
+node scripts/check_h5_security.mjs ../dsh-desktop/dist
+node scripts/h5_offline_check.mjs ../dsh-desktop/dist
+node scripts/distribute_h5.mjs ../dsh-desktop/dist
 node scripts/check_release_consistency.mjs ..
 ```
 
@@ -105,7 +105,7 @@ node scripts/check_release_consistency.mjs ..
 
 ### 1.2.5 版本与回归脚本
 
-- 单一回归入口：`node scripts/desktop_regression.mjs ../dsh-java-desktop .`，11 步：
+- 单一回归入口：`node scripts/desktop_regression.mjs ../dsh-desktop .`，11 步：
   1. 桌面构建（含 tsc）
   2. 桌面单元/契约测试
   3. 平台边界检查
@@ -131,9 +131,9 @@ node scripts/check_release_consistency.mjs ..
 @startuml
 !theme plain
 actor 用户
-component "dsh-java-desktop\nReact 19 + Tauri 2" as DESK
+component "dsh-desktop\nReact 19 + Tauri 2" as DESK
 component "dsh-java\nAgent Runtime" as AGENT
-component "dsh-java-mobile\n多端壳仓库" as MOBILE
+component "dsh-mobile\n多端壳仓库" as MOBILE
 component "H5 产物\nartifact_meta/hash" as ART
 component "Android/iOS\nTauri 2 Mobile" as TI
 component "HarmonyOS\nArkTS + ArkWeb" as HM

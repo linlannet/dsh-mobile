@@ -2,7 +2,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative, extname } from "node:path";
 
-const root = process.argv[2] ?? "../dsh-java-desktop/dist";
+const root = process.argv[2] ?? "../dsh-desktop/dist";
 
 const scan_exts = new Set([".html", ".css"]);
 const rules = [

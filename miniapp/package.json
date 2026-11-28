@@ -1,6 +1,6 @@
 {
   "name": "dsh-java-miniapp",
-  "version": "0.1.0",
+  "version": "0.2.2",
   "private": true,
   "description": "DSH Java WeChat mini-program shell (Taro)",
   "scripts": {

@@ -35,8 +35,8 @@
 ## 回归命令
 
 ```bash
-cd dsh-java-mobile
-node scripts/desktop_regression.mjs ../dsh-java-desktop .
+cd dsh-mobile
+node scripts/desktop_regression.mjs ../dsh-desktop .
 ```
 
 输出包含：桌面构建、单测、平台边界、产物元数据、绝对路径、体积、安全、离线、H5 冒烟、宿主投递、跨仓库一致性 11 项。

@@ -2,7 +2,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-const root = process.argv[2] ?? "../dsh-java-desktop/dist";
+const root = process.argv[2] ?? "../dsh-desktop/dist";
 const out = process.argv[3] ?? "docs/specs/mobile_app_evolution/artifact_manifest.md";
 
 const meta = JSON.parse(await readFile(join(root, "artifact_meta.json"), "utf8"));

@@ -1,4 +1,4 @@
-# dsh-java-mobile 存量资产清理记录
+# dsh-mobile 存量资产清理记录
 
 > 日期：2026-11-04
 > 依据：`docs/specs/mobile_app_evolution/spec.md` 附录 E（存量资产处置矩阵）
@@ -21,7 +21,7 @@
 | `buildSrc/` | Gradle 版本与构建插件常量 |
 | `gradle/`、`gradlew`、`gradlew.bat`、`*.gradle.kts`、`gradle.properties` | KMP/Kuikly 构建体系 |
 | `package.json` | 原 static_server 脚本与依赖 |
-| `.github/` | 原 CI（release / contract-test），待按新路径重建 |
+| `../../../.github` | 原 CI（release / contract-test），待按新路径重建 |
 | `.run/` | OpenHarmony 运行配置 |
 | `keystore/` | 原签名材料（保留，供迁移参考） |
 

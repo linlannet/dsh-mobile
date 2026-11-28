@@ -1,7 +1,7 @@
-# dsh-java-mobile 功能调试需求规格
+# dsh-mobile 功能调试需求规格
 
 > 文档类型：需求规格说明（Spec）
-> 目标工程：`/Users/mac/Workspace/linlannet/dsh-java-mobile`
+> 目标工程：`/Users/mac/Workspace/linlannet/dsh-mobile`
 > 关联后端：`/Users/mac/Workspace/linlannet/dsh-java`（0.2.2，默认端口 8090）
 > 说明：本文档只描述"调试什么、怎样算调试完成"，不含业务代码实现与架构改造方案。
 
@@ -10,11 +10,11 @@
 # 1. 组件定位
 
 ## 1.1 核心职责
-本组件负责对 dsh-java-mobile 工程执行可复现的功能调试验证，判定其构建、测试、契约与多宿主运行能力是否可用，并输出带证据的结论与阻塞清单。
+本组件负责对 dsh-mobile 工程执行可复现的功能调试验证，判定其构建、测试、契约与多宿主运行能力是否可用，并输出带证据的结论与阻塞清单。
 
 ## 1.2 核心输入
 1. 调试任务指令：来源为工程维护者，内容为调试目标、期望覆盖的宿主与是否允许真实后端联调。
-2. 工程源码与配置：来源为 dsh-java-mobile 仓库，内容为 KMP 共享层、四个宿主工程、Gradle 构建脚本、本地测试用例。
+2. 工程源码与配置：来源为 dsh-mobile 仓库，内容为 KMP 共享层、四个宿主工程、Gradle 构建脚本、本地测试用例。
 3. 契约基线：来源为 dsh-java 仓库 `docs/spec/0.2.2/contract`，内容为客户端契约 v1 文档与 7 份 canonical fixtures。
 4. 后端运行实例：来源为本机 dsh-java 服务，内容为 REST 响应（`code/info/data` 信封）与 SSE 事件流。
 5. 本地工具链与缓存：来源为开发机，内容为 JDK、Gradle 发行版、依赖缓存、Node、Android SDK、Xcode、DevEco、真机/模拟器。
@@ -56,7 +56,7 @@
 : 指 desktop 与 mobile 共用的客户端接口契约，以 `contractVersion = 1` 标识，覆盖会话、时间线、流式事件、审批提问、数字人、房间事件、飞书 Bot 七类数据。
 
 **canonical fixtures**
-: 指 `dsh-java/docs/spec/0.2.2/contract/fixtures` 下的 JSON 文件，是契约形状的唯一事实源。
+: 指 `../../../dsh-java/docs/spec/0.2.2/contract/fixtures` 下的 JSON 文件，是契约形状的唯一事实源。
 
 **信封（envelope）**
 : 指 dsh-java 所有 REST 响应外层统一结构 `{code, info, data}`，客户端必须先剥离信封再消费 `data`。
@@ -94,7 +94,7 @@ DevEco Studio 与鸿蒙设备：支撑 OpenHarmony 宿主的构建、签名与�
 skinparam componentStyle rectangle
 actor 工程维护者
 actor 测试人员
-rectangle "dsh-java-mobile 调试验证" as DBG
+rectangle "dsh-mobile 调试验证" as DBG
 rectangle "dsh-java 后端\n:8090" as BACK
 database "MySQL\n:3306" as DB
 rectangle "Gradle / 依赖仓库" as GRADLE

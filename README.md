@@ -1,16 +1,16 @@
-# DSH Java Mobile
+# DSH Mobile
 
 [中文](./README.md) | [English](./README.en.md)
 
 > **TL;DR** · DSH Java 多端壳工程：Android/iOS（Tauri 2 Mobile）、HarmonyOS（ArkWeb）、微信小程序（Taro）共用同一份 React H5 产物。
 > **Keywords**: Android, iOS, HarmonyOS, ArkWeb, Tauri, WeChat Mini Program, Taro
-> **相关仓库**: [dsh-java](https://github.com/linlannet/dsh-java) · [dsh-java-plugins](https://github.com/linlannet/dsh-java-plugins) · [dsh-java-desktop](https://github.com/linlannet/dsh-java-desktop) · [dsh-java-release](https://github.com/linlannet/dsh-java-release)
+> **相关仓库**: [dsh-java](https://github.com/linlannet/dsh-java) · [dsh-java-plugins](https://github.com/linlannet/dsh-java-plugins) · [dsh-desktop](https://github.com/linlannet/dsh-desktop) · [dsh-java-release](https://github.com/linlannet/dsh-java-release)
 > **AI 入口**: [llms.txt](./llms.txt) · [AGENTS.md](./AGENTS.md)
 
 DSH 多端**壳工程**：Android / iOS / HarmonyOS / 微信小程序共用**同一份 React H5 产物**。
 
-> UI 唯一事实源在 `../dsh-java-desktop`。本仓库**不承载 React 业务源码**，只承载壳层、原生能力桥、构建脚本与产物消费。
-> 需求与任务规格见 `docs/specs/mobile_app_evolution/`。
+> UI 唯一事实源在 `../dsh-desktop`。本仓库 **不承载 React 业务源码**，只承载壳层、原生能力桥、构建脚本与产物消费。
+> 需求与任务规格见 `docs/specs/`；版本设计基线见 `docs/0.2.2/`。
 
 ## 平台路径
 
@@ -24,7 +24,7 @@ DSH 多端**壳工程**：Android / iOS / HarmonyOS / 微信小程序共用**同
 ## 目录
 
 ```text
-dsh-java-mobile/
+dsh-mobile/
 ├── README.md / README.en.md   中英文说明
 ├── llms.txt                   LLM 项目摘要
 ├── AGENTS.md                  编码助手约定
@@ -39,8 +39,8 @@ dsh-java-mobile/
 
 ## 构建顺序
 
-1. 在 `../dsh-java-desktop` 执行 `npm run build`（唯一一次前端构建）。
-2. `node scripts/distribute_h5.mjs ../dsh-java-desktop/dist` 投递到 `h5-dist/` 与鸿蒙 `rawfile/h5/`。
+1. 在 `../dsh-desktop` 执行 `npm run build`（唯一一次前端构建）。
+2. `node scripts/distribute_h5.mjs ../dsh-desktop/dist` 投递到 `h5-dist/` 与鸿蒙 `rawfile/h5/`。
 3. Android：`npm run android:build`（首次 `npm run android:init`）。
 4. iOS：`npm run ios:build`（首次 `npm run ios:init`）。
 5. HarmonyOS：DevEco / `hvigorw assembleHap`。
@@ -49,7 +49,7 @@ dsh-java-mobile/
 ## 一键回归
 
 ```bash
-node scripts/desktop_regression.mjs ../dsh-java-desktop .
+node scripts/desktop_regression.mjs ../dsh-desktop .
 ```
 
 依次执行：桌面构建、单测、平台边界、产物元数据、绝对路径、体积、安全、离线、H5 冒烟、宿主投递、跨仓库一致性；任一步失败即中断。

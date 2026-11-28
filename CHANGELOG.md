@@ -2,13 +2,41 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 约定。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
-> **本仓库是多端壳工程**：Android/iOS（Tauri 2 Mobile）、HarmonyOS（ArkTS/ArkUI + ArkWeb）、微信小程序（Taro）共用同一份来自 `dsh-java-desktop` 的 React H5 产物。**本仓库不承载 React 业务源码**，只承载壳层、原生桥、构建脚本与产物消费；UI 事实源见 `../dsh-java-desktop`。移动端不内嵌 JRE/JAR，通过连接既有 Agent 承载点（桌面端托管 / 局域网自建 / 云侧 HTTPS）使用智能体能力。
+> **本仓库是多端壳工程**：Android/iOS（Tauri 2 Mobile）、HarmonyOS（ArkTS/ArkUI + ArkWeb）、微信小程序（Taro）共用同一份来自 `dsh-desktop` 的 React H5 产物。**本仓库不承载 React 业务源码**，只承载壳层、原生桥、构建脚本与产物消费；UI 事实源见 `../dsh-desktop`。移动端不内嵌 JRE/JAR，通过连接既有 Agent 承载点（桌面端托管 / 局域网自建 / 云侧 HTTPS）使用智能体能力。
+
+## [0.2.2] - 2026-11-28
+
+### 新增
+- 0.2.2 版本文档四件套：`spec.md`、`design.md`、`tasks.md`、`release-v0.2.2-development-notes.md`
+- 四份横向专题迁入 `docs/0.2.2/appendix/` 并在四件套中引用：`capability_matrix.md`（新增 branding 能力域）、`ui_reuse_inventory.md`（33 组件 + App）、`legacy_reference_mapping.md`、`debug_spec.md`
+- Harness LOGO 图标同步：`dsh-desktop/src-tauri/icons` → mobile 全量 57 文件；Harmony `app_icon`×2、`startIcon`（128）、H5 `dsh-icon`（256）、`public/dsh-icon.png`（256）
+- H5 缓存刷新：`dsh-icon.png?v=20261128`（H5 `index.html`、入口 JS、desktop `index.html`/`Sidebar`）
+
+### 变更
+- 文档结构收口：版本目录统一为 SDD 四件套（spec/design/tasks/release），横向专题改为 `appendix/`，后续版本强制四件套
+- 壳版本统一 `0.2.2`：`package.json`、`package-lock.json`（顶层与根包）、`src-tauri/Cargo.toml`、`src-tauri/tauri.conf.json`、`miniapp/package.json`；Harmony `versionName=0.2.2`、`versionCode=1002000`
+- 基线指向 `dsh-desktop 0.2.3`（图标/H5）与 `dsh-java 0.2.3`（Agent Runtime）；文档统一使用 `dsh-desktop` 名称；长期规划保留在 `docs/specs/`
+
+### 待办与已知限制
+- `harmony/.../h5/artifact_manifest.json` 哈希未重算：`dsh-icon.png` 与 `index.html` 已在本次替换，清单仍为 2026-11-06 构建，需重新生成并分发
+- H5 产物仍为 2026-11-06 构建；需从 `dsh-desktop` 重新构建后执行 `distribute_h5.mjs` 与一致性校验
+- 构建/体积/安全/一致性脚本未执行（`node_modules` 未安装）
+- Harmony 图标沿用 128×128；品牌文案 `DSH Mobile` 本版未替换
+
+## [0.2.1] - 2026-11-27
+
+### 新增
+- 归档多端验收、能力矩阵、版本矩阵、桥协议与调试文档至 `docs/0.2.1/`
+- 新增四份设计基线：`capability_matrix.md`、`ui_reuse_inventory.md`、`legacy_reference_mapping.md`、`debug_spec.md`
+
+### 说明
+- 本版为文档基线；壳版本声明在 0.2.2 统一升级，避免 0.2.0 → 0.2.2 之间出现配置断层
 
 ## [0.2.0] - 2026-11-08
 
 ### 新增
 - 能力对齐 dsh-java 0.2.2 基线：内嵌 H5 产物随 desktop 0.2.2 同步；连接 dsh-java 0.2.2 服务端后可使用其新增后端能力（飞书机器人、配对码/设备凭据等）。
-- 多端版本矩阵与能力裁剪矩阵（`docs/specs/mobile_app_evolution/version_matrix.md`、`capability_matrix.md`）作为单一事实源，覆盖 desktop / Android / iOS / HarmonyOS / 小程序 × 14 能力域的 `FULL/DEGRADED/NONE` 状态。
+- 多端版本矩阵与能力裁剪矩阵（`docs/0.2.1/mobile_app_evolution`、`capability_matrix.md`）作为单一事实源，覆盖 desktop / Android / iOS / HarmonyOS / 小程序 × 14 能力域的 `FULL/DEGRADED/NONE` 状态。
 
 ### 变更
 - 版本声明对齐：移动壳版本统一至 `package.json`（`0.2.0`）与 `src-tauri/Cargo.toml`、`src-tauri/tauri.conf.json` 的壳版本；H5 产物内容哈希、契约版本（`contractVersion=1`）与 dsh-java 0.2.2 对齐。
@@ -24,7 +52,7 @@
 - 微信小程序：Taro 4 + React 骨架，复用协议 SDK 与模型，不新建第二套业务 UI 栈。
 
 ### 同一份 H5 产物
-- 一次构建、四处消费：`dsh-java-desktop` 构建一次，由 `distribute_h5.mjs` 投递到 `h5-dist/`（Android/iOS 内嵌）与 `harmony/.../rawfile/h5/`（鸿蒙内嵌）。
+- 一次构建、四处消费：`dsh-desktop` 构建一次，由 `distribute_h5.mjs` 投递到 `h5-dist/`（Android/iOS 内嵌）与 `harmony/.../rawfile/h5/`（鸿蒙内嵌）。
 - 产物质量门禁：`gen_artifact_meta.mjs`（内容哈希/契约版本）、`check_h5_artifact.mjs`（禁止绝对路径/`file://`/sourcemap 残留）、`check_h5_size.mjs`（首屏 ≤1MB、完整 ≤4MB gzip）、`check_h5_security.mjs`（禁止远程脚本/`eval`/热更新）、`h5_offline_check.mjs`（无 CDN 依赖、可离线冷启动）。
 
 ### 平台适配与连接

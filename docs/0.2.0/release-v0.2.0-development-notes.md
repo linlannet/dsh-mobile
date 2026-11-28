@@ -1,4 +1,4 @@
-# DSH Java Mobile v0.2.0 开发说明
+# DSH Mobile v0.2.0 开发说明
 
 > 版本：`v0.2.0` | 基线：`v0.1.0` | 主线：多端壳与"同一份 H5 产物"落地 | 架构：多端壳工程（Tauri 2 Mobile / ArkTS + ArkWeb / Taro 4） | 发布日期：2026-11-08
 
@@ -9,7 +9,7 @@
 | 版本号 | 0.2.0 |
 | 状态 | 已发布（骨架 + 产物流水线 + 契约 + 配对）；三端真机闭环随后续里程碑 |
 | 基线 | v0.1.0 |
-| H5 基线 | `dsh-java-desktop` 0.2.2 产物 |
+| H5 基线 | `dsh-desktop` 0.2.2 产物 |
 | 壳形态 | Android/iOS：Tauri 2 Mobile（共享 Rust 壳）；HarmonyOS：ArkTS/ArkUI + ArkWeb；小程序：Taro 4 |
 | 新增第三方依赖 | 无 |
 | 新增 Maven 模块 | 无（本仓库无 Maven 工程） |
@@ -22,7 +22,7 @@
 
 ### 2.1 同一份 H5 产物，四处消费
 
-- 一次构建：`dsh-java-desktop` 构建 `dist`，由 `gen_artifact_meta.mjs` 生成内容哈希与契约版本。
+- 一次构建：`dsh-desktop` 构建 `dist`，由 `gen_artifact_meta.mjs` 生成内容哈希与契约版本。
 - 两处内嵌：`distribute_h5.mjs` 投递到 `h5-dist/`（Android/iOS）与 `harmony/entry/src/main/resources/rawfile/h5/`（鸿蒙）。
 - 一处复用：小程序以 Taro 壳复用协议 SDK 与模型，不新建第二套业务 UI。
 - 一致性校验：`check_release_consistency.mjs` 校验跨宿主 `content_hash` 一致，实测两处均为 `cc78a10a…`。
@@ -58,7 +58,7 @@
 ### 2.6 窄屏与触控
 
 - 360–430px 断点、移动单列 + 抽屉、安全区与键盘避让、44pt 触控目标、深色模式与系统字体缩放。
-- 这些能力位于 `dsh-java-desktop` 的 H5 层，四端共用，不在本仓库重复实现。
+- 这些能力位于 `dsh-desktop` 的 H5 层，四端共用，不在本仓库重复实现。
 
 ### 2.7 工程回归与发布治理
 
@@ -80,7 +80,7 @@
 | §5.2 H5 产物流水线 | `scripts/{gen_artifact_meta,check_h5_artifact,check_h5_size,check_h5_security,h5_offline_check,check_release_consistency}.mjs` |
 | §5.3 平台适配层与桥协议 | `src-tauri/capabilities/mobile.json`、`harmony/.../bridge/DshBridge.ets`、desktop `src/platform/contract.ts` |
 | §5.4 连接与设备配对 | desktop `src/platform/connection.ts`、`src/lib/agent-client.ts`；后端配对/吊销接口 |
-| §5.5 窄屏与触控 | `../dsh-java-desktop` H5 样式层 |
+| §5.5 窄屏与触控 | `../dsh-desktop` H5 样式层 |
 | §5.6 HarmonyOS 壳 | `harmony/{AppScope,entry}/**`、`Index.ets`、`EntryAbility.ets` |
 | §5.7 Android/iOS 壳 | `src-tauri/{Cargo.toml,src/lib.rs,tauri.conf.json,capabilities/mobile.json}` |
 | §5.8 小程序 | `miniapp/`（Taro 4、`src/sdk/*`、`pages/index`） |
@@ -123,10 +123,10 @@
 
 ## 7. 升级提示
 
-1. **桌面端先升级**：移动端能力依赖 `dsh-java-desktop` 0.2.2 产物与 `dsh-java` 0.2.2 服务端；先升级桌面端与 Agent，再升级移动壳。
+1. **桌面端先升级**：移动端能力依赖 `dsh-desktop` 0.2.2 产物与 `dsh-java` 0.2.2 服务端；先升级桌面端与 Agent，再升级移动壳。
 2. **契约兼容**：`contractVersion=1` 保持不变；旧壳加载新产物会提示"请升级应用"，新壳加载旧产物功能可用。
 3. **产物不可手改**：升级时执行 `npm run deploy:h5` 重新投递，并以 `npm run consistency` 校验哈希；禁止手工替换 `h5-dist` 或修改 `artifact_meta.json`。
 4. **配对与凭据**：升级不清空连接配置；若服务端轮换密钥，需在移动端刷新或重新配对。
 5. **已知问题**：版本漂移与鸿蒙桥桩实现见 §5，升级后请以 `tasks.md` 第 13 组收口结果为准。
 
-> 关联文档：需求 `spec.md`、实现 `design.md`、任务 `tasks.md`、iOS 工具链 `XCode.md`；完整任务与证据见 `docs/specs/mobile_app_evolution/`。
+> 关联文档：需求 `debug_spec.md`、实现 `design.md`、任务 `tasks.md`、iOS 工具链 `XCode.md`；完整任务与证据见 `docs/specs/mobile_app_evolution/`。

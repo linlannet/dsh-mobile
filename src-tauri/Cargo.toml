@@ -1,12 +1,12 @@
 [package]
-name = "dsh-java-mobile"
-version = "0.2.0"
-description = "DSH Java Mobile shell"
+name = "dsh-mobile"
+version = "0.2.2"
+description = "DSH Mobile shell"
 authors = ["linlan"]
 edition = "2021"
 
 [lib]
-name = "dsh_java_mobile_lib"
+name = "dsh_mobile_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

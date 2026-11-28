@@ -2,8 +2,8 @@
 
 > 文档类型：编码任务规划（Tasks，第三阶段产物）
 > 特性标识：`mobile_app_evolution`
-> 输入：`docs/specs/mobile_app_evolution/spec.md`（1540 行，含平台决策与附录 A–F）、`cleanup-record.md`、`docs/specs/mobile_debug/spec.md`（事实参考）、`dsh-java-desktop` 实读核验
-> 基线工程：`dsh-java-desktop` 0.2.2（Tauri 2 + React 19）、`dsh-java` 0.2.2（Spring Boot）、`dsh-java-mobile`（已清理，仅保留 `docs/` 与 `legacy/kmp/`）
+> 输入：`docs/specs/mobile_app_evolution/spec.md`（1540 行，含平台决策与附录 A–F）、`../0.2.1/cleanup-record.md`、`docs/specs/mobile_debug/spec.md`（事实参考）、`dsh-desktop` 实读核验
+> 基线工程：`dsh-desktop` 0.2.2（Tauri 2 + React 19）、`dsh-java` 0.2.2（Spring Boot）、`dsh-mobile`（已清理，仅保留 `docs/` 与 `legacy/kmp/`）
 > 状态：待评审
 > 边界：本文件只定义"做什么、做到什么程度"，不包含代码实现；编码由后续执行代理按任务逐项完成。
 
@@ -11,17 +11,17 @@
 
 ### 0.1 输入说明与约束
 
-1. 本阶段仓库中**未发现独立 `design.md`**。任务中的目录、接口与文件路径均取自 `spec.md` 第 4/5/6 章、附录 A–F，以及本次对 `dsh-java-desktop`、`dsh-java`、`legacy/kmp` 的实读核验；若后续补充设计文档，以其为准并回写本清单。
-2. **UI 单一事实源**：唯一 React 工程为 `dsh-java-desktop`。`dsh-java-mobile` 只承载壳工程、桥实现与产物副本，**不得新建第二个 React 入口工程**（禁止 `mobile/src/*.tsx` 之类的分叉）。
-3. **产物消费方式**：`dsh-java-desktop` 构建一次 → CI 产出制品 → `dsh-java-mobile/h5-dist/`（仅 CI 注入，不入库）→ Android/iOS 通过 Tauri `frontendDist` 内嵌，HarmonyOS 通过 `rawfile/h5/` 内嵌。
-4. **legacy 定位**：`dsh-java-mobile/legacy/kmp/` 为冻结区，不参与构建。SSH/Relay/安全存储/扫码实现**仅作行为参考**，不复用 Kuikly UI、不复用 KMP 协议层。
+1. 本阶段仓库中 **未发现独立 `design.md`**。任务中的目录、接口与文件路径均取自 `../0.2.1/debug_spec.md` 第 4/5/6 章、附录 A–F，以及本次对 `dsh-desktop`、`dsh-java`、`legacy/kmp` 的实读核验；若后续补充设计文档，以其为准并回写本清单。
+2. **UI 单一事实源**：唯一 React 工程为 `dsh-desktop`。`dsh-mobile` 只承载壳工程、桥实现与产物副本，**不得新建第二个 React 入口工程**（禁止 `mobile/src/*.tsx` 之类的分叉）。
+3. **产物消费方式**：`dsh-desktop` 构建一次 → CI 产出制品 → `dsh-mobile/h5-dist/`（仅 CI 注入，不入库）→ Android/iOS 通过 Tauri `frontendDist` 内嵌，HarmonyOS 通过 `rawfile/h5/` 内嵌。
+4. **legacy 定位**：`dsh-mobile/legacy/kmp/` 为冻结区，不参与构建。SSH/Relay/安全存储/扫码实现**仅作行为参考**，不复用 Kuikly UI、不复用 KMP 协议层。
 5. 包名沿用现有 `net.linlan.dsh`（服务端为 `net.linlan.dsh.*`），不因组织偏好改包。
 
 ### 0.2 本次实读核验的事实基线
 
 | 事实 | 证据位置 | 规划含义 |
 | --- | --- | --- |
-| Vite 未设置 `base`，默认 `/`；`dist/index.html` 引用 `/assets/index-BiIg7f6g.js`、`/assets/index-CIwQPUW1.css`、`/dsh-icon.png` | `dsh-java-desktop/vite.config.ts`、`dist/index.html` | P0 必须改为相对基址 |
+| Vite 未设置 `base`，默认 `/`；`dist/index.html` 引用 `/assets/index-BiIg7f6g.js`、`/assets/index-CIwQPUW1.css`、`/dsh-icon.png` | `../../../dsh-desktop/vite.config.ts`、`dist/index.html` | P0 必须改为相对基址 |
 | 前端对 Tauri 直依赖为 **13 个文件、16 处 import**（`invoke`、`getCurrentWindow`、`getVersion`、`plugin-http`、`plugin-updater`） | `grep -rn "@tauri-apps" src` | 适配层收敛范围明确 |
 | `agent-client.ts` 725 行，存在 **5 处绕过 `httpFetch` 的请求**（行 24、35、81、246、568） | `src/lib/agent-client.ts` | 传输抽象必须覆盖健康检查、REST、JAR 分析、扩展上传 |
 | `digital-human-client.ts` 830 行，静态 import `invoke` 与 `plugin-http`，并直接调用 `save/read/delete_credential` | `src/lib/digital-human-client.ts` | 凭据与传输必须同时下沉 |
@@ -34,7 +34,7 @@
 | `dist` 总字节约 **4.30 MB**（入口 1.12MB、第二个 index chunk 1.14MB、echarts 1.12MB、xlsx 0.43MB、mammoth 0.31MB、css 0.18MB） | `du`/`ls dist/assets` | 已逼近/超出 4MB 预算，需体积门禁与懒加载 |
 | `dsh-java` CORS 为 `allowedOriginPatterns("*")`、`allowCredentials(false)`，鉴权为 `X-API-Key`/`Bearer` | `WebMvcConfig.java`、`ApiKeyAuthInterceptor.java` | 纯 H5 跨源可行；不使用 Cookie |
 | `dsh-java` **没有移动设备配对/吊销接口**（仅飞书 pairing） | 全仓检索 | 设备配对为服务端新增能力（P0/M2 阻塞） |
-| 契约 fixtures 共 **7 份**，含 `feishu-bots.json` | `dsh-java/docs/spec/0.2.2/contract/fixtures` | 契约测试须覆盖 7 份 |
+| 契约 fixtures 共 **7 份**，含 `feishu-bots.json` | `../../../dsh-java/docs/spec/0.2.2/contract/fixtures` | 契约测试须覆盖 7 份 |
 | `legacy/kmp/ohosApp` 无任何 ArkWeb `Web` 组件（入口为 Kuikly `Index.ets`） | `grep "Web(" legacy/kmp/ohosApp` 无结果 | 鸿蒙容器与桥均为新建 |
 | 旧鸿蒙 `network_config.json` 全局允许明文；Android `network_security_config.xml` 全局允许明文；iOS `NSAllowsArbitraryLoads=true` | `legacy/kmp/...` | 三端传输策略均需收紧 |
 | 归档 CI 为 `contract-test.yml`（Gradle `:shared:jsNodeTest`）与 `release.yml`（Android/iOS 打包） | `legacy/kmp/.github/workflows/` | CI 需按新栈重建 |
@@ -111,63 +111,63 @@
 
 - [x] **1.1 Vite 构建基址改为相对路径**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/vite.config.ts`
+  - 涉及文件：`../../../dsh-desktop/vite.config.ts`
   - 改动/产出：设置 `base: "./"`；保持 `build.assetsDir` 默认 `assets`；不改 `server.port=1420`；不引入 `import.meta.env` 基址变量。
   - 前置依赖：无
   - 验收标准：`npm run build` 成功；`dist/index.html` 的 script/link 均为 `./assets/...`；将 `dist` 复制到任意子目录（如 `/tmp/x/sub/h5/`）后用静态服务器访问，入口、JS、CSS 均 200。
 
 - [x] **1.2 入口 HTML 资源引用相对化**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/index.html`、`dsh-java-desktop/public/dsh-icon.png`
+  - 涉及文件：`../../../dsh-desktop/index.html`、`dsh-desktop/public/dsh-icon.png`
   - 改动/产出：`/dsh-icon.png?v=...` 改为 `./dsh-icon.png?v=...`（favicon 与 apple-touch-icon 两处）；不加 `<base href>`（会破坏子路径相对解析）；保留现有启动错误浮层。
   - 前置依赖：1.1
   - 验收标准：构建后 `grep -E '(src|href)="/' dist/index.html` 无结果；子路径加载时图标 200；控制台无 404。
 
 - [x] **1.3 产物绝对路径与调试残留扫描**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/scripts/check_h5_artifact.mjs`（新建）
+  - 涉及文件：`../../scripts/check_h5_artifact.mjs`（新建）
   - 改动/产出：扫描 `dist` 的 html/js/css，禁止 `src="/`、`href="/`、`url(/`、`file://`、`/Users/`、`C:\\`、`.map`、测试 fixtures 进入产物；输出 `artifact_manifest.json`（相对路径、字节数、sha256）。
   - 前置依赖：1.1
   - 验收标准：当前未改造的 `dist` 运行脚本退出码非 0 并列出违规；改造后退出 0；清单中无绝对路径。
 
 - [x] **1.4 定义可注入传输接口 `Transport`**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/src/platform/transport.ts`（新建）
+  - 涉及文件：`../../../dsh-desktop/src/platform/transport.ts`（新建）
   - 改动/产出：定义 `TransportRequest`（url/method/headers/body/signal/timeout_ms/response_type）、`TransportResponse`（status/headers/text/json/stream_reader）、`Transport`（`request`、`stream`、`cancel`、`kind`）；不依赖任何 `@tauri-apps/*`。
   - 前置依赖：无
   - 验收标准：`tsc` 通过；类型单测覆盖 request/stream/cancel 三方法；`grep "@tauri-apps" src/platform/transport.ts` 无结果。
 
 - [x] **1.5 `http.ts` 重构为传输选择层**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/src/lib/http.ts`、`src/platform/impl/browser_transport.ts`（新建）、`src/platform/impl/tauri_transport.ts`（新建）
+  - 涉及文件：`../../../dsh-desktop/src/lib/http.ts`、`src/platform/impl/browser_transport.ts`（新建）、`src/platform/impl/tauri_transport.ts`（新建）
   - 改动/产出：`httpFetch` 改为委托 `getTransport().request`；原"原生 fetch 优先 + plugin-http 回退（按源记忆 60s）"整体迁入 `tauri_transport`；`setLocalApiKey` 改为连接对象的凭据注入钩子；浏览器实现只使用 `window.fetch`。
   - 前置依赖：1.4
   - 验收标准：现有调用点不改也能编译；纯浏览器构建不加载 tauri 实现（动态 import 或条件加载）；`vitest` 通过；桌面端对话回归通过。
 
 - [x] **1.6 收敛 `agent-client.ts` 的 5 处裸 `fetch`**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/src/lib/agent-client.ts`（行 24、35、81、246、568）
+  - 涉及文件：`../../../dsh-desktop/src/lib/agent-client.ts`（行 24、35、81、246、568）
   - 改动/产出：健康检查 2 处、REST 1 处、JAR 分析 1 处、扩展上传 1 处全部改走 `Transport`；`window.fetch` 直调删除；鉴权头统一由传输层注入；FormData/二进制上传保持可用。
   - 前置依赖：1.5
   - 验收标准：`grep -n "fetch(" src/lib/agent-client.ts` 无业务调用（仅允许注释）；插件 JAR 分析、扩展 ZIP 上传、健康检查、普通 REST 各跑一次；契约测试通过。
 
 - [x] **1.7 协议入参由 `port` 改为连接对象**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/src/lib/agent-client.ts`、`src/App.tsx`、调用 `agent-client` 的组件
+  - 涉及文件：`../../../dsh-desktop/src/lib/agent-client.ts`、`src/App.tsx`、调用 `agent-client` 的组件
   - 改动/产出：新增 `AgentConnection`（id、base_url、channel、auth_ref、extra_headers）；删除 `baseUrl(port)`；所有导出函数首参改为 `connection`；App 从 `agent_status` 拿到端口后构造 `LOCAL` 连接对象；`digital-human-client` 的 `baseUrl(port)` 同步处理（见 1.8）。
   - 前置依赖：1.6
   - 验收标准：`grep -rn "127.0.0.1\|localhost\|8090\|3080" src/lib` 为 0；`tsc` 通过；桌面端"连接—会话—对话—审批"回归通过；同一连接对象在浏览器/桌面产生相同请求路径。
 
 - [x] **1.8 `digital-human-client.ts` 的 Tauri 依赖下沉**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/src/lib/digital-human-client.ts`
+  - 涉及文件：`../../../dsh-desktop/src/lib/digital-human-client.ts`
   - 改动/产出：移除 `import { invoke }` 与 `import { fetch as pluginFetch }`；`save/read/delete_credential` 改调平台 `credential.*`；远端健康检查与 Agent Card 探测改走 `Transport`；`baseUrl(port)` 改连接对象。
   - 前置依赖：1.5
   - 验收标准：`grep -n "@tauri-apps" src/lib/digital-human-client.ts` 为 0；数字人列表、房间事件流、凭据读写回归通过。
 
 - [x] **1.9 `room-feed.ts` 接入传输接口并复核续传**
   - 级别：建议
-  - 涉及文件：`dsh-java-desktop/src/lib/room-feed.ts`
+  - 涉及文件：`../../../dsh-desktop/src/lib/room-feed.ts`
   - 改动/产出：确认无原生依赖；重连/续传统一走 `Transport.stream`；保留 `afterSeq` 去重；补一条"流式中断→对账"单测。
   - 前置依赖：1.4
   - 验收标准：模拟断流后消息不重复、不丢失；单测通过。
@@ -181,14 +181,14 @@
 
 - [x] **1.11 平台边界静态门禁**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/scripts/check_platform_boundary.mjs`（新建）、`package.json`（`check:boundary`）
+  - 涉及文件：`../../../dsh-desktop/scripts/check_platform_boundary.mjs`（新建）、`package.json`（`check:boundary`）
   - 改动/产出：禁止 `src/components/**`、`src/App.tsx`、`src/lib/**` 出现 `@tauri-apps`、裸 `fetch(`、直接 `localStorage`、`if (platform === ...)`；违规输出文件:行号并非 0 退出。
   - 前置依赖：1.7、1.10、2.11
   - 验收标准：改造前可列出违规清单；改造后 0 违规；CI 接入后违规阻断合并。
 
 - [x] **1.12 无 Tauri 运行时的纯 H5 闭环验证**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/tests/browser-stub-init.js`、`tests/unit/h5_smoke.test.ts`（新建）、`scripts/h5_smoke.mjs`（新建）
+  - 涉及文件：`../../../dsh-desktop/tests/browser-stub-init.js`、`tests/unit/h5_smoke.test.ts`（新建）、`scripts/h5_smoke.mjs`（新建）
   - 改动/产出：在无 `window.__TAURI_INTERNALS__` 的浏览器环境加载 `dist`；能力表返回浏览器实现；完成"打开连接页—手工填地址—健康检查"最小闭环；控制台不得出现未捕获异常。
   - 前置依赖：1.7、1.8、1.10
   - 验收标准：`npm run preview` 打开页面不白屏；`grep "invoke is not a function"` 无命中；能力探测显示 `transport=AVAILABLE`、`credential=DEGRADED`、`git=UNAVAILABLE`。
@@ -201,7 +201,7 @@
 
 - [x] **2.1 定义连接配置与连接对象**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/src/platform/connection.ts`（新建）、`src/types.ts`
+  - 涉及文件：`../../../dsh-desktop/src/platform/connection.ts`（新建）、`src/types.ts`
   - 改动/产出：按 spec 6.1 定义 `ConnectionProfile`（id、name、channel、base_url、auth_mode、credential_ref、last_status、last_used_at）；校验 `HTTPS` 必须 `https://`、`LOCAL` 必须回环、名称 1–40 字符。
   - 前置依赖：1.7
   - 验收标准：8 个字段齐全；非法 URL/通道/空名称有单测；凭据字段只允许引用，不允许明文。
@@ -236,14 +236,14 @@
 
 - [x] **2.6 契约 fixtures 单一事实源与 `feishu-bots` 覆盖**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/tests/unit/contract.test.ts`、`dsh-java/docs/spec/0.2.2/contract/fixtures/*.json`
+  - 涉及文件：`../../../dsh-desktop/tests/unit/contract.test.ts`、`dsh-java/docs/spec/0.2.2/contract/fixtures/*.json`
   - 改动/产出：7 份 fixtures（session-list、session-timeline、stream-events、approvals-questions、digital-humans、room-events、feishu-bots）统一 `contractVersion=1`；补齐 `feishu-bots` 字段断言；移动端不复制 fixtures。
   - 前置依赖：无
   - 验收标准：7 份全部被测试引用；`feishu-bots` 至少断言 botId/name/enabled/agentBaseId；fixtures 缺失时测试显式失败（发布流水线不允许 skip）。
 
 - [x] **2.7 契约测试参数化到五端**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/tests/unit/contract.test.ts`
+  - 涉及文件：`../../../dsh-desktop/tests/unit/contract.test.ts`
   - 改动/产出：同一 fixtures、同一事件白名单，按 `desktop/android/ios/harmony/mini` 五宿主参数化；断言请求路径、信封处理、事件解析一致；不允许按宿主分支复制模型。
   - 前置依赖：2.6、2.2
   - 验收标准：5 组用例通过；报告中每个宿主均有 fixture 覆盖；无新增宿主专属协议文件。
@@ -291,28 +291,28 @@
 
 - [x] **3.1 产物元数据与内容哈希**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/scripts/gen_artifact_meta.mjs`（新建）、`dist/artifact_meta.json`
+  - 涉及文件：`../../scripts/gen_artifact_meta.mjs`（新建）、`dist/artifact_meta.json`
   - 改动/产出：生成 `content_hash`（完整产物稳定算法）、`commit`、`built_at`、`contract_version=1`、`min_bridge_version`、`files[]`、`sizes`；注入"关于/诊断"页可读。
   - 前置依赖：1.2
   - 验收标准：四个宿主读取到的 `content_hash` 一致；诊断页显示哈希/提交/时间/契约四项；无本地绝对路径。
 
 - [x] **3.2 一次构建、四处投递**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/scripts/distribute_h5.mjs`（新建）、`.github/workflows/h5_build.yml`（新建）
-  - 改动/产出：CI 只执行一次 `dsh-java-desktop` 的 `npm run build`；上传制品；下游下载到 `dsh-java-mobile/h5-dist/`；Android/iOS 由 Tauri `frontendDist` 消费，鸿蒙复制到 `harmony/entry/src/main/resources/rawfile/h5/`；构建日志保留"仅一次前端构建"证据。
+  - 涉及文件：`../../scripts/distribute_h5.mjs`（新建）、`.github/workflows/h5_build.yml`（新建）
+  - 改动/产出：CI 只执行一次 `dsh-desktop` 的 `npm run build`；上传制品；下游下载到 `dsh-mobile/h5-dist/`；Android/iOS 由 Tauri `frontendDist` 消费，鸿蒙复制到 `harmony/entry/src/main/resources/rawfile/h5/`；构建日志保留"仅一次前端构建"证据。
   - 前置依赖：3.1
   - 验收标准：流水线只有一次前端 build 任务；四个宿主包内 `artifact_meta.json` 哈希一致；`h5-dist/` 不入库。
 
 - [x] **3.3 产物体积门禁**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/scripts/check_h5_size.mjs`（新建）、`dsh-java-desktop/src/lib/echarts-embed.ts`、`ArtifactPreview`/`FilePreview` 相关按需加载
+  - 涉及文件：`../../scripts/check_h5_size.mjs`（新建）、`dsh-desktop/src/lib/echarts-embed.ts`、`ArtifactPreview`/`FilePreview` 相关按需加载
   - 改动/产出：首屏关键资源（入口 HTML + 首屏 JS/CSS，gzip 后）≤1MB；完整产物（gzip 后）≤4MB；当前基线约 4.30MB 未压缩，需把 echarts/xlsx/mammoth 改为按需动态加载或裁剪；超标构建失败并输出明细。
   - 前置依赖：3.1
   - 验收标准：报告给出两项实测值；当前基线先记录再改造；改造后两项达标；首屏交互不因懒加载出现空白。
 
 - [x] **3.4 远程可执行代码与 `eval` 扫描**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/scripts/check_h5_security.mjs`（新建）
+  - 涉及文件：`../../scripts/check_h5_security.mjs`（新建）
   - 改动/产出：扫描 html/js，禁止远程 `<script src>`、`eval(`、`new Function`、远程动态 `import()`、热更新补丁入口；允许本地同包 chunk。
   - 前置依赖：3.1
   - 验收标准：当前产物 0 命中；CI 命中即失败；运行时抓包无远程脚本请求。
@@ -326,7 +326,7 @@
 
 - [x] **3.6 内嵌与同源托管产物一致性（可选分发模式）**
   - 级别：可选
-  - 涉及文件：`dsh-java-mobile/scripts/verify_hosted_hash.mjs`（新建）、`dsh-java` 静态托管入口
+  - 涉及文件：`../../scripts/verify_hosted_hash.mjs`（新建）、`dsh-java` 静态托管入口
   - 改动/产出：支持 `EMBEDDED` 与 `HOSTED` 两种分发；两者内容哈希必须一致；切换分发不改业务代码。
   - 前置依赖：3.2
   - 验收标准：两种模式哈希一致；切换后页面无 404；不引入远程可执行代码。
@@ -340,7 +340,7 @@
 
 - [ ] **3.8 鸿蒙容器六项可行性实测（M3 准入）**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/harmony_poc/`（新建临时最小工程）、`docs/specs/mobile_app_evolution/harmony_poc_record.md`（新建）
+  - 涉及文件：`dsh-mobile/harmony_poc/`（新建临时最小工程）、`docs/specs/mobile_app_evolution/harmony_poc_record.md`（新建）
   - 改动/产出：逐项实测 POST SSE 增量读取、`<input type="file">` 选择、Blob/大文件下载、`resource://rawfile` 或自定义 scheme 加载、DOM 存储持久化、HTTPS 页面请求 HTTP 局域网（混合内容）；每项给出"通过/降级/阻断"+设备型号/系统版本/内核版本+证据。
   - 前置依赖：1.1、3.2
   - 验收标准：六项均有结论与证据；阻断项有降级方案并通过评审；未通过项不得进入 M3 实现（可先做降级路径）。
@@ -353,7 +353,7 @@
 
 - [x] **4.1 新增 360–430px 断点与移动布局变量**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/src/styles.css`
+  - 涉及文件：`../../../dsh-desktop/src/styles.css`
   - 改动/产出：新增 `@media (max-width: 480px)`、`(max-width: 430px)`；新增 `--safe-area-*`、`--touch-min: 44px`、`--mobile-gutter`；保持 900/960/980/1080/1180/1280 既有断点行为。
   - 前置依赖：无
   - 验收标准：360×640 视口无横向滚动；1440 桌面布局与改造前一致（截图对比）。
@@ -404,18 +404,18 @@
 
 ## 5. [M2] Android Tauri 2 Mobile 壳
 
-> 目标：在 `dsh-java-mobile` 建立 Android/iOS 共享 Rust 壳，Android 真机完成核心闭环。
+> 目标：在 `dsh-mobile` 建立 Android/iOS 共享 Rust 壳，Android 真机完成核心闭环。
 
 - [ ] **5.1 建立移动端共享 Rust 壳工程**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/src-tauri/Cargo.toml`（新建）、`src/lib.rs`（新建）、`src/commands/`（新建）、`src/plugins/`（新建）、`tauri.conf.json`（新建）、`package.json`（新建，仅 Tauri CLI 脚本，不含 React 源码）
+  - 涉及文件：`../../src-tauri/Cargo.toml`（新建）、`src/lib.rs`（新建）、`src/commands/`（新建）、`src/plugins/`（新建）、`tauri.conf.json`（新建）、`package.json`（新建，仅 Tauri CLI 脚本，不含 React 源码）
   - 改动/产出：只保留移动可复用命令（文件、凭据、通知、外部打开、分享、版本、生命周期、深链、诊断）；**不注册** `start_agent`/`stop_agent`/`agent_status`/Git 五件套/`reveal_local_file`；`package.json` 只含 `tauri` 脚本与 devDependency。
   - 前置依赖：3.2
   - 验收标准：`cargo check` 通过；命令清单与 2.8 能力映射表逐项对应；仓库不存在第二份 React 业务源码。
 
 - [ ] **5.2 初始化 Android 工程**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/src-tauri/gen/android/`（生成）
+  - 涉及文件：`dsh-mobile/src-tauri/gen/android/`（生成）
   - 改动/产出：执行 `tauri android init`；确认 Gradle 结构、`applicationId`、最低 SDK 26、`minSdkVersion` 与 spec 4.5 一致。
   - 前置依赖：5.1
   - 验收标准：`tauri android build --debug` 产出 APK；应用可安装启动并加载 `h5-dist`。
@@ -505,7 +505,7 @@
 
 - [x] **6.1 建立 HarmonyOS 工程**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/harmony/AppScope/app.json5`（新建）、`harmony/entry/src/main/module.json5`（新建）、`harmony/entry/src/main/ets/entryability/EntryAbility.ets`（新建）、`harmony/hvigorfile.ts`、`harmony/oh-package.json5`
+  - 涉及文件：`../../harmony/AppScope/app.json5`（新建）、`harmony/entry/src/main/module.json5`（新建）、`harmony/entry/src/main/ets/entryability/EntryAbility.ets`（新建）、`harmony/hvigorfile.ts`、`harmony/oh-package.json5`
   - 改动/产出：API 12（5.0.0）及以上；`deviceTypes=phone/tablet`；唯一入口 `EntryAbility`；页面仅 `pages/Index.ets`；包名与签名配置待 spec 7.2 第 17 项 确认，默认沿用 `net.linlan.dsh`。
   - 前置依赖：3.2
   - 验收标准：`hvigorw assembleHap` 通过；安装启动不白屏；工程内无业务数据模型/业务页面。
@@ -533,7 +533,7 @@
 
 - [x] **6.5 JSBridge：单命名空间、版本、白名单、超时、审计**
   - 级别：必须
-  - 涉及文件：`harmony/entry/src/main/ets/bridge/DshBridge.ets`（新建）、`dsh-java-desktop/src/platform/impl/harmony_bridge.ts`（新建）
+  - 涉及文件：`harmony/entry/src/main/ets/bridge/DshBridge.ets`（新建）、`../../../dsh-desktop/src/platform/impl/harmony_bridge.ts`（新建）
   - 改动/产出：注入单一 `window.dshBridge`（`bridge_version=1`）；方法白名单与 2.8 契约一一对应；请求 id + 15s 超时；回调 `__dsh_bridge_resolve/__dsh_bridge_reject`；未知方法/未知版本拒绝并记录审计；不提供 `exec`、任意路径读写、动态脚本执行。
   - 前置依赖：2.8、6.2
   - 验收标准：H-07/H-08 通过；未知方法被拒并留审计；版本不匹配返回 `UNSUPPORTED`；页面可读能力表与桥版本。
@@ -616,7 +616,7 @@
 
 - [ ] **7.1 初始化 iOS 工程**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/src-tauri/gen/apple/`（生成）
+  - 涉及文件：`dsh-mobile/src-tauri/gen/apple/`（生成）
   - 改动/产出：`tauri ios init`；最低 iOS 15.0；Bundle Identifier 与 Android 对齐；签名团队配置。
   - 前置依赖：5.1
   - 验收标准：`tauri ios build --debug` 通过；模拟器/真机可启动并加载 `h5-dist`。
@@ -720,7 +720,7 @@
 
 - [x] **8.8 桌面端"允许移动设备连接"开关**
   - 级别：必须
-  - 涉及文件：`dsh-java-desktop/src-tauri/src/lib.rs`、`SettingsView.tsx`、`dsh-java` 监听配置
+  - 涉及文件：`../../../dsh-desktop/src-tauri/src/lib.rs`、`SettingsView.tsx`、`dsh-java` 监听配置
   - 改动/产出：默认关闭；开启后才对外监听并生成配对码；关闭后已连接设备下次请求被拒；开关状态可观测；强制鉴权。
   - 前置依赖：8.1
   - 验收标准：关闭→手机不可达；开启+配对→恢复；无鉴权时不得监听非回环地址。
@@ -740,7 +740,7 @@
 
 - [ ] **9.1 SSH 端口转发（Tauri 插件）**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/src-tauri/src/plugins/ssh/`（新建）；参考 `legacy/kmp/androidApp/src/main/java/net/linlan/dsh/ssh/SshTunnelManager.kt`、`legacy/kmp/iosApp/iosApp/KuiklyExpand/Native/DshSshTunnel.m`
+  - 涉及文件：`dsh-mobile/src-tauri/src/plugins/ssh/`（新建）；参考 `legacy/kmp/androidApp/src/main/java/net/linlan/dsh/ssh/SshTunnelManager.kt`、`legacy/kmp/iosApp/iosApp/KuiklyExpand/Native/DshSshTunnel.m`
   - 改动/产出：优先纯 Rust `russh`（避免 JNI/FFI），必要时回退 `ssh2`；本地端口转发；目标 host/port 可配；断开释放端口；后台释放策略。
   - 前置依赖：5.3
   - 验收标准：SSH 连接远端 Agent 完成对话；重复连接不占端口；断网释放；无明文私钥日志。
@@ -809,21 +809,21 @@
 
 - [x] **10.1 重写 README**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/README.md`
+  - 涉及文件：`../../README.md`
   - 改动/产出：说明新架构（Tauri 2 Mobile Android/iOS + ArkTS/ArkWeb 鸿蒙 + 同一份 H5）、仓库边界（UI 在 desktop）、构建命令、产物注入、目录结构、发布流程、legacy 冻结说明；删除 KMP/Kuikly 主线描述。
   - 前置依赖：无
   - 验收标准：按 README 可从零构建 H5/Android/iOS/鸿蒙；无过时命令；无"内嵌 Node/Harness"描述。
 
 - [x] **10.2 按 React/Tauri 重建 `.gitignore`**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/.gitignore`
+  - 涉及文件：`../../.gitignore`
   - 改动/产出：忽略 `node_modules/`、`dist/`、`h5-dist/`、`src-tauri/target/`、`gen/android/.gradle`、`gen/apple/Pods`、`harmony/build`、`.hvigor`、`oh_modules`、keystore/properties、`.env`；保留 `legacy/kmp` 跟踪策略（如仍跟踪）。
   - 前置依赖：无
   - 验收标准：构建后 `git status` 无产物；敏感文件不入库；`legacy/kmp` 状态明确。
 
 - [x] **10.3 CI：H5 构建、测试、哈希与制品**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/.github/workflows/h5_build.yml`（新建）
+  - 涉及文件：`../../.github/workflows/h5_build.yml`（新建）
   - 改动/产出：checkout desktop + mobile；`npm ci`；`npm run build`；`npm test`；`check:boundary`；产物扫描/体积/安全；上传 `dist` + `artifact_meta.json`；只构建一次。
   - 前置依赖：3.2
   - 验收标准：流水线绿灯；制品可被下游下载；失败原因可见；无第二次前端构建。
@@ -872,7 +872,7 @@
 
 - [x] **10.10 legacy 冻结边界与构建隔离**
   - 级别：必须
-  - 涉及文件：`dsh-java-mobile/legacy/kmp/README.md`（新建）、根 `README.md`、CI 配置
+  - 涉及文件：`dsh-mobile/legacy/kmp/README.md`（新建）、根 `README.md`、CI 配置
   - 改动/产出：声明冻结、不参与构建、不接受新功能；CI 不引用 legacy；如彻底删除需单独评审。
   - 前置依赖：无
   - 验收标准：构建日志无 legacy 路径；`grep -rn "legacy/kmp" --include="*.json" --include="*.yml" --include="*.kts"` 无构建引用。
@@ -993,17 +993,17 @@
 
 | 能力 | legacy 参考文件 | 新实现位置 | 复用程度 | 说明 |
 | --- | --- | --- | --- | --- |
-| SSH 隧道（Android） | `legacy/kmp/androidApp/src/main/java/net/linlan/dsh/ssh/SshTunnelManager.kt`、`DshSshForegroundService.kt` | `dsh-java-mobile/src-tauri/src/plugins/ssh/` | 行为参考 | 重写为 Rust 插件；不复用 Kotlin 服务 |
+| SSH 隧道（Android） | `legacy/kmp/androidApp/src/main/java/net/linlan/dsh/ssh/SshTunnelManager.kt`、`DshSshForegroundService.kt` | `dsh-mobile/src-tauri/src/plugins/ssh/` | 行为参考 | 重写为 Rust 插件；不复用 Kotlin 服务 |
 | SSH 隧道（iOS） | `legacy/kmp/iosApp/iosApp/KuiklyExpand/Native/DshSshTunnel.m` | 同上 | 行为参考 | 重写为 Rust 插件；不复用 ObjC |
 | SSH 密钥存储 | `legacy/kmp/androidApp/.../ssh/DshSshKeyStore.kt`、`legacy/kmp/iosApp/.../DshSshKeyStore.swift`、`legacy/kmp/ohosApp/.../native/DshSshKeyStore.ets` | 三端安全存储（5.7/6.6/7.3） | 接口参考 | 统一为 `credential.*`，仅存引用 |
-| Relay（Android） | `legacy/kmp/androidApp/.../relay/DshRelayManager.kt`、`DshRelayLoopbackServer.kt`、`DshRelaySecrets.kt` | `dsh-java-mobile/src-tauri/src/plugins/relay/`（9.3） | 行为参考 | 待 spec 7.2 第 10 项 决策；不复用 Kotlin |
+| Relay（Android） | `legacy/kmp/androidApp/.../relay/DshRelayManager.kt`、`DshRelayLoopbackServer.kt`、`DshRelaySecrets.kt` | `dsh-mobile/src-tauri/src/plugins/relay/`（9.3） | 行为参考 | 待 spec 7.2 第 10 项 决策；不复用 Kotlin |
 | Relay（iOS） | `legacy/kmp/iosApp/.../DshRelayRuntime.swift`、`DshRelayLoopback.swift`、`DshRelaySecrets.swift` | 同上 | 行为参考 | 不复用 Swift |
 | Relay（鸿蒙） | `legacy/kmp/ohosApp/.../native/DshRelayRuntime.ets`、`DshRelayLoopback.ets` | `harmony/.../native/DshRelayRuntime.ets`（9.7） | 行为参考 | 待 spec 7.2 第 16 项 决策 |
 | 扫码（Android） | `legacy/kmp/androidApp/.../relay/DshQrScanActivity.kt`、`DshQrScanOverlayView.kt` | `ScanPlugin.kt`（9.4） | 交互参考 | 改用 CameraX/MLKit |
 | 扫码（iOS） | `legacy/kmp/iosApp/.../DshQrScanViewController.swift` | `scan_ios`（9.4） | 交互参考 | 改用 AVFoundation |
 | 扫码（鸿蒙） | `legacy/kmp/ohosApp/.../native/DshQrScan.ets` | `ScanBridge.ets`（9.5） | 交互参考 | 改用 CameraKit |
 | 安全存储 | `legacy/kmp/shared/src/*/DshLocalStore.*`、`DshHostStoreTest.kt` | `credential.*` 三端实现 | 接口参考 | 不复用 KMP 存储层；凭据只存引用 |
-| 协议层（Ktor SSE/WS） | `legacy/kmp/shared/src/sseMain` | `dsh-java-desktop/src/lib/protocol.ts` | 行为参考 | 协议单一事实源改为 TS SDK |
+| 协议层（Ktor SSE/WS） | `legacy/kmp/shared/src/sseMain` | `../../../dsh-desktop/src/lib/protocol.ts` | 行为参考 | 协议单一事实源改为 TS SDK |
 | Kuikly 页面栈 | `legacy/kmp/shared/src/commonMain` | 无 | **不复用** | 冻结；UI 来自同一份 React H5 |
 | 鸿蒙壳入口 | `legacy/kmp/ohosApp/entry/src/main/ets/pages/Index.ets` | `harmony/entry/src/main/ets/pages/Index.ets` | 结构参考 | 由 Kuikly 容器改为 ArkWeb 容器 |
 | 鸿蒙权限/明文 | `legacy/kmp/ohosApp/entry/src/main/module.json5`、`network_config.json` | `harmony/entry/src/main/module.json5`、`network_config.json` | 改造参考 | 权限最小化、明文收紧 |
