@@ -9,7 +9,7 @@
 > 2. 不改 `contractVersion=1` 契约语义；不改桌面端协议 SDK；不改 Android/iOS 共享壳的插件集合语义。
 > 3. 移动端不注册 `start_agent` / `stop_agent` / `agent_status` 与 Git 五件套命令。
 > 4. 不启用远程脚本、热更新与静默更新。
-> 5. 产物源只来自 `../dsh-java-desktop/dist`，不得手工修改 `h5-dist/` 与 `rawfile/h5/`。
+> 5. 产物源只来自 `../dsh-desktop/dist`，不得手工修改 `h5-dist/` 与 `rawfile/h5/`。
 >
 > **执行顺序与依赖主线**：`1 产物基址 → 2 共享层与契约 → 3 产物流水线 → 4 移动布局 → 5 Android 壳 / 6 鸿蒙壳 / 7 iOS 壳（可并行，依赖工具链）→ 8 连接配对 → 9 原生能力 → 10 工程基建 → 11 验证发布 → 12 小程序 → 13 版本收口`。
 >
@@ -37,17 +37,17 @@
 
 > 依赖：无 ｜ 覆盖：spec §5.1/§5.2、§4.5.4、design §1.1/§1.2 ｜ 完成状态：12/12 完成
 
-- [x] **1.1 Vite 构建基址改为相对路径**；验收：`dist/index.html` 的 script/link 均为 `./assets/...`，任意子目录可加载 —— `../dsh-java-desktop/vite.config.ts`
-- [x] **1.2 入口 HTML 资源引用相对化**；验收：`grep -E '(src|href)="/' dist/index.html` 无结果，图标 200 —— `../dsh-java-desktop/index.html`
+- [x] **1.1 Vite 构建基址改为相对路径**；验收：`dist/index.html` 的 script/link 均为 `./assets/...`，任意子目录可加载 —— `../dsh-desktop/vite.config.ts`
+- [x] **1.2 入口 HTML 资源引用相对化**；验收：`grep -E '(src|href)="/' dist/index.html` 无结果，图标 200 —— `../dsh-desktop/index.html`
 - [x] **1.3 产物绝对路径与调试残留扫描**；验收：扫描绝对路径/`file://`/sourcemap，违规退出码非 0 —— `scripts/check_h5_artifact.mjs`
-- [x] **1.4 定义可注入传输接口 `Transport`**；验收：`request`/`stream`/`cancel` 类型完备，无 `@tauri-apps` 依赖 —— `../dsh-java-desktop/src/platform/transport.ts`
+- [x] **1.4 定义可注入传输接口 `Transport`**；验收：`request`/`stream`/`cancel` 类型完备，无 `@tauri-apps` 依赖 —— `../dsh-desktop/src/platform/transport.ts`
 - [x] **1.5 `http.ts` 重构为传输选择层**；验收：浏览器构建不加载 Tauri 实现，桌面回归通过 —— `src/lib/http.ts`、`src/platform/impl/{browser,tauri}_transport.ts`
 - [x] **1.6 收敛 `agent-client.ts` 的 5 处裸 `fetch`**；验收：业务调用改走 `Transport`，插件 JAR 分析/上传可用 —— `src/lib/agent-client.ts`
 - [x] **1.7 协议入参由 `port` 改为连接对象**；验收：`grep` 无硬编码 `127.0.0.1/8090`，桌面全链路通过 —— `src/lib/agent-client.ts`、`src/App.tsx`
 - [x] **1.8 `digital-human-client.ts` 的 Tauri 依赖下沉**；验收：文件内无 `@tauri-apps`，数字人回归通过 —— `src/lib/digital-human-client.ts`
 - [x] **1.9 `room-feed.ts` 接入传输接口并复核续传**；验收：断流后不重复、不丢失 —— `src/lib/room-feed.ts`
 - [x] **1.10 业务层 `@tauri-apps/*` 全部下沉（13 文件 / 16 处）**；验收：仅 `src/platform/impl/` 命中，`tsc` 通过 —— `src/components/*`、`src/platform/impl/tauri_native.ts`
-- [x] **1.11 平台边界静态门禁**；验收：`npm run check:boundary` 0 违规 —— `../dsh-java-desktop/scripts/check_platform_boundary.mjs`
+- [x] **1.11 平台边界静态门禁**；验收：`npm run check:boundary` 0 违规 —— `../dsh-desktop/scripts/check_platform_boundary.mjs`
 - [x] **1.12 无 Tauri 运行时的纯 H5 闭环验证**；验收：无 `invoke is not a function`，能力探测正确 —— `tests/unit/h5_smoke.test.ts`、`scripts/h5_smoke.mjs`
 
 ---
@@ -93,7 +93,7 @@
 
 > 依赖：1、2 ｜ 覆盖：spec §5.5、§4.1 ｜ 完成状态：7/7 完成
 
-- [x] **4.1 新增 360–430px 断点与移动布局变量**；验收：两档截图无横向滚动 —— `../dsh-java-desktop` 样式
+- [x] **4.1 新增 360–430px 断点与移动布局变量**；验收：两档截图无横向滚动 —— `../dsh-desktop` 样式
 - [x] **4.2 三栏布局改为移动单列 + 抽屉**；验收：360px 下单列可用，抽屉可开关 —— 同上
 - [x] **4.3 安全区与键盘避让**；验收：刘海/底部手势区适配，输入不被遮挡 —— 同上
 - [x] **4.4 触控目标与 hover 降级**；验收：可点击元素 ≥44×44pt —— 同上
@@ -244,14 +244,14 @@
 - [x] **8.1 服务端设备配对与吊销接口**；验收：一次性、≤10 分钟、单设备吊销 —— `../dsh-java`
 - [x] **8.2 设备凭据签发、指纹与轮换**；验收：仅存 SHA-256 摘要，轮换后恢复 —— `../dsh-java`
 - [ ] **8.3 配对 UI：扫码 + 短码双路径**
-  - 级别：必须 ｜ 依赖：8.1、8.2 ｜ 文件：`../dsh-java-desktop` 移动端配对页
+  - 级别：必须 ｜ 依赖：8.1、8.2 ｜ 文件：`../dsh-desktop` 移动端配对页
   - 要求：契约与双路径 UI 已具备；补齐扫码实现（相机权限被拒仍可手输短码）。
   - 验收：两条路径均完成配对；生成到成功 ≤60 秒。
 - [x] **8.4 连接配置管理**；验收：新增/编辑/切换，凭据只存引用 —— `src/platform/connection.ts`
 - [x] **8.5 连接状态机与退避**；验收：六态迁移正确，连续失败 3 次退避 —— `src/lib/agent-client.ts`
 - [x] **8.6 公网 HTTPS 校验与明文阻断**；验收：公网 http 被拒，局域网需确认 —— `src/platform/connection.ts`
 - [x] **8.7 单写多读冲突处理**；验收：并发写入不丢消息 —— `src/lib/agent-client.ts`
-- [x] **8.8 桌面端"允许移动设备连接"开关**；验收：默认关闭，开启后强制鉴权 —— `../dsh-java-desktop`
+- [x] **8.8 桌面端"允许移动设备连接"开关**；验收：默认关闭，开启后强制鉴权 —— `../dsh-desktop`
 - [x] **8.9 旧版 mobile 配置迁移**；验收：升级不清空连接配置 —— 迁移逻辑
 
 ---

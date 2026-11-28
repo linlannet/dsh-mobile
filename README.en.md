@@ -4,12 +4,12 @@
 
 > **TL;DR** · Multi-platform shell for DSH Java: Android/iOS (Tauri 2 Mobile), HarmonyOS (ArkWeb) and WeChat mini-program (Taro) share one React H5 artifact.
 > **Keywords**: Android, iOS, HarmonyOS, ArkWeb, Tauri, WeChat Mini Program, Taro
-> **Repositories**: [dsh-java](https://github.com/linlannet/dsh-java) · [dsh-java-plugins](https://github.com/linlannet/dsh-java-plugins) · [dsh-java-desktop](https://github.com/linlannet/dsh-java-desktop) · [dsh-java-release](https://github.com/linlannet/dsh-java-release)
+> **Repositories**: [dsh-java](https://github.com/linlannet/dsh-java) · [dsh-java-plugins](https://github.com/linlannet/dsh-java-plugins) · [dsh-desktop](https://github.com/linlannet/dsh-desktop) · [dsh-java-release](https://github.com/linlannet/dsh-java-release)
 > **For AI**: [llms.txt](./llms.txt) · [AGENTS.md](./AGENTS.md)
 
 DSH multi-platform **shell project**: Android / iOS / HarmonyOS / WeChat mini-program share the **same React H5 artifact**.
 
-> The UI source of truth is `../dsh-java-desktop`. This repository **ships no React business source** — only shells, native bridges, build scripts and artifact consumption.
+> The UI source of truth is `../dsh-desktop`. This repository **ships no React business source** — only shells, native bridges, build scripts and artifact consumption.
 > Specs and task plans: `docs/specs/mobile_app_evolution/`.
 
 ## Platform matrix
@@ -24,7 +24,7 @@ DSH multi-platform **shell project**: Android / iOS / HarmonyOS / WeChat mini-pr
 ## Layout
 
 ```text
-dsh-java-mobile/
+dsh-mobile/
 ├── README.md / README.en.md   Chinese / English docs
 ├── llms.txt                   LLM project summary
 ├── AGENTS.md                  coding-agent conventions
@@ -39,8 +39,8 @@ dsh-java-mobile/
 
 ## Build order
 
-1. Run `npm run build` in `../dsh-java-desktop` (the only front-end build).
-2. `node scripts/distribute_h5.mjs ../dsh-java-desktop/dist` distributes to `h5-dist/` and HarmonyOS `rawfile/h5/`.
+1. Run `npm run build` in `../dsh-desktop` (the only front-end build).
+2. `node scripts/distribute_h5.mjs ../dsh-desktop/dist` distributes to `h5-dist/` and HarmonyOS `rawfile/h5/`.
 3. Android: `npm run android:build` (first run `npm run android:init`).
 4. iOS: `npm run ios:build` (first run `npm run ios:init`).
 5. HarmonyOS: DevEco / `hvigorw assembleHap`.
@@ -49,7 +49,7 @@ dsh-java-mobile/
 ## One-command regression
 
 ```bash
-node scripts/desktop_regression.mjs ../dsh-java-desktop .
+node scripts/desktop_regression.mjs ../dsh-desktop .
 ```
 
 Runs: desktop build, unit tests, platform boundary, artifact metadata, absolute paths, size, security, offline check, H5 smoke, host distribution, cross-repo consistency. Aborts on the first failure.

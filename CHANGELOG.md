@@ -2,7 +2,7 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 约定。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
-> **本仓库是多端壳工程**：Android/iOS（Tauri 2 Mobile）、HarmonyOS（ArkTS/ArkUI + ArkWeb）、微信小程序（Taro）共用同一份来自 `dsh-java-desktop` 的 React H5 产物。**本仓库不承载 React 业务源码**，只承载壳层、原生桥、构建脚本与产物消费；UI 事实源见 `../dsh-java-desktop`。移动端不内嵌 JRE/JAR，通过连接既有 Agent 承载点（桌面端托管 / 局域网自建 / 云侧 HTTPS）使用智能体能力。
+> **本仓库是多端壳工程**：Android/iOS（Tauri 2 Mobile）、HarmonyOS（ArkTS/ArkUI + ArkWeb）、微信小程序（Taro）共用同一份来自 `dsh-desktop` 的 React H5 产物。 **本仓库不承载 React 业务源码**，只承载壳层、原生桥、构建脚本与产物消费；UI 事实源见 `../dsh-desktop`。移动端不内嵌 JRE/JAR，通过连接既有 Agent 承载点（桌面端托管 / 局域网自建 / 云侧 HTTPS）使用智能体能力。
 
 ## [0.2.0] - 2026-11-08
 
@@ -24,7 +24,7 @@
 - 微信小程序：Taro 4 + React 骨架，复用协议 SDK 与模型，不新建第二套业务 UI 栈。
 
 ### 同一份 H5 产物
-- 一次构建、四处消费：`dsh-java-desktop` 构建一次，由 `distribute_h5.mjs` 投递到 `h5-dist/`（Android/iOS 内嵌）与 `harmony/.../rawfile/h5/`（鸿蒙内嵌）。
+- 一次构建、四处消费：`dsh-desktop` 构建一次，由 `distribute_h5.mjs` 投递到 `h5-dist/`（Android/iOS 内嵌）与 `harmony/.../rawfile/h5/`（鸿蒙内嵌）。
 - 产物质量门禁：`gen_artifact_meta.mjs`（内容哈希/契约版本）、`check_h5_artifact.mjs`（禁止绝对路径/`file://`/sourcemap 残留）、`check_h5_size.mjs`（首屏 ≤1MB、完整 ≤4MB gzip）、`check_h5_security.mjs`（禁止远程脚本/`eval`/热更新）、`h5_offline_check.mjs`（无 CDN 依赖、可离线冷启动）。
 
 ### 平台适配与连接

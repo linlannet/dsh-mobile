@@ -12,9 +12,9 @@
 
 | 原 KMP 资产 | 原用途 | 新实现位置 |
 | --- | --- | --- |
-| `shared/src/sseMain` | Ktor SSE/WS 协议 | `dsh-java-desktop/src/lib/agent-client.ts` + `src/platform/transport.ts` |
-| `shared/src/commonMain`（Kuikly 页面） | 移动 UI | `dsh-java-desktop/src/components/*`（同一份 React H5） |
-| `shared/commonTest/DshContractTest` | 契约测试 | `dsh-java-desktop/tests/unit/contract.test.ts`（五端参数化） |
+| `shared/src/sseMain` | Ktor SSE/WS 协议 | `../../../../dsh-desktop` + `src/platform/transport.ts` |
+| `shared/src/commonMain`（Kuikly 页面） | 移动 UI | `../../../../dsh-desktop`（同一份 React H5） |
+| `shared/commonTest/DshContractTest` | 契约测试 | `../../../../dsh-desktop`（五端参数化） |
 | `androidApp` SSH 隧道 | SSH 端口转发 | 计划：Tauri 插件（9.1） |
 | `androidApp` Relay | 扫码中继 | 计划：Relay 客户端（9.3，待决策） |
 | `androidApp` 扫码 | 配对扫码 | 计划：Tauri 扫码插件（9.4） |

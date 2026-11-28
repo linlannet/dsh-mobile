@@ -12,8 +12,8 @@ jobs:
       - name: Checkout mobile
         uses: actions/checkout@v4
         with:
-          repository: linlannet/dsh-java-mobile
-          path: dsh-java-mobile
+          repository: linlannet/dsh-mobile
+          path: dsh-mobile
 
       - name: 下载 H5 制品
         uses: actions/download-artifact@v4
@@ -23,8 +23,8 @@ jobs:
 
       - name: 投递 H5 到 h5-dist
         run: |
-          rm -rf dsh-java-mobile/h5-dist
-          cp -R artifact/dsh-java-desktop/dist dsh-java-mobile/h5-dist
+          rm -rf dsh-mobile/h5-dist
+          cp -R artifact/dsh-desktop/dist dsh-mobile/h5-dist
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
@@ -37,7 +37,7 @@ jobs:
           node-version: 20
 
       - name: 初始化 iOS 工程
-        working-directory: dsh-java-mobile
+        working-directory: dsh-mobile
         run: |
           npm ci
           npx tauri ios init
@@ -60,13 +60,13 @@ jobs:
           cp profile.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/
 
       - name: 构建 iOS archive
-        working-directory: dsh-java-mobile
+        working-directory: dsh-mobile
         run: npx tauri ios build
 
       - name: 包体检查（IPA ≤ 45MB）
         run: |
           set -e
-          find dsh-java-mobile/src-tauri/gen/apple -name "*.ipa" | while read -r f; do
+          find dsh-mobile/src-tauri/gen/apple -name "*.ipa" | while read -r f; do
             size=$(stat -f%z "$f")
             echo "$f: $size bytes"
             if [ "$size" -gt 47185920 ]; then
@@ -79,5 +79,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ios-package
-          path: dsh-java-mobile/src-tauri/gen/apple/build/**/*.ipa
+          path: dsh-mobile/src-tauri/gen/apple/build/**/*.ipa
           if-no-files-found: warn

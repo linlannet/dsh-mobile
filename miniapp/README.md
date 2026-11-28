@@ -18,12 +18,12 @@ npm run build:weapp     # 产物在 miniapp/dist
 
 | 复用来层 | 来源 | 说明 |
 | --- | --- | --- |
-| 协议类型与信封 | `dsh-java-desktop/src/lib/protocol.ts`、`src/platform/result.ts` | 纯 TS，直接复制到 `src/sdk/` |
-| 业务模型类型 | `dsh-java-desktop/src/types.ts` | 纯类型，直接复制 |
-| 传输接口 | `dsh-java-desktop/src/platform/transport.ts` | 已落地 `src/sdk/http.ts`（`Taro.request` 信封封装） |
+| 协议类型与信封 | `../../dsh-desktop`、`src/platform/result.ts` | 纯 TS，直接复制到 `src/sdk/` |
+| 业务模型类型 | `../../dsh-desktop` | 纯类型，直接复制 |
+| 传输接口 | `../../dsh-desktop` | 已落地 `src/sdk/http.ts`（`Taro.request` 信封封装） |
 | 设备与登录 | — | 已落地 `src/sdk/device.ts`（配对/设备管理）、`src/sdk/auth.ts`（微信登录/订阅消息） |
 | 契约 fixtures | `dsh-java/docs/spec/0.2.2/contract/fixtures` | 测试期引用，不打入包体 |
-| UI 组件 | `dsh-java-desktop/src/components/*` | 小程序**不复用 DOM 组件**，仅复用业务语义 |
+| UI 组件 | `../../dsh-desktop` | 小程序**不复用 DOM 组件**，仅复用业务语义 |
 
 详见 `src/sdk/README.md`。
 

@@ -16,7 +16,7 @@ bash
 
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim
 brew install cocoapods
-cd /Users/mac/Workspace/linlannet/dsh-java-mobile && npm install
+cd /Users/mac/Workspace/linlannet/dsh-mobile && npm install
 
 3. 初始化 iOS 工程
 

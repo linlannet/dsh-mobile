@@ -3,7 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { gzipSync } from "node:zlib";
 
-const root = process.argv[2] ?? "../dsh-java-desktop/dist";
+const root = process.argv[2] ?? "../dsh-desktop/dist";
 const first_screen_limit = Number(process.argv[3] ?? 1_000_000);
 const total_limit = Number(process.argv[4] ?? 4_000_000);
 

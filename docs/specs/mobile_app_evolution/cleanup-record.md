@@ -1,4 +1,4 @@
-# dsh-java-mobile 存量资产清理记录
+# dsh-mobile 存量资产清理记录
 
 > 日期：2026-11-04
 > 依据：`docs/specs/mobile_app_evolution/spec.md` 附录 E（存量资产处置矩阵）

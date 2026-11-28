@@ -1,5 +1,5 @@
 [package]
-name = "dsh-java-mobile"
+name = "dsh-mobile"
 version = "0.2.0"
 description = "DSH Java Mobile shell"
 authors = ["linlan"]

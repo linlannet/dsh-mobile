@@ -4,7 +4,7 @@ import { join, relative } from "node:path";
 import { createHash } from "node:crypto";
 import { execSync } from "node:child_process";
 
-const root = process.argv[2] ?? "../dsh-java-desktop/dist";
+const root = process.argv[2] ?? "../dsh-desktop/dist";
 const artifact_version = process.argv[3] ?? "0.1.0";
 const contract_version = Number(process.argv[4] ?? "1");
 const min_bridge_version = Number(process.argv[5] ?? "1");

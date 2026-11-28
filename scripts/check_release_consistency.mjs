@@ -35,15 +35,15 @@ console.log(`一致性校验根目录：${root}\n`);
 
 await compare(
   "H5 产物（h5-dist vs harmony rawfile）",
-  join(root, "dsh-java-mobile/h5-dist/artifact_meta.json"),
-  join(root, "dsh-java-mobile/harmony/entry/src/main/resources/rawfile/h5/artifact_meta.json"),
+  join(root, "dsh-mobile/h5-dist/artifact_meta.json"),
+  join(root, "dsh-mobile/harmony/entry/src/main/resources/rawfile/h5/artifact_meta.json"),
   metaHash,
 );
 
 await compare(
   "主工程 exec JAR vs desktop 内嵌",
   join(root, "dsh-java/dsh-java-app/target/dsh-java-app-0.2.2-exec.jar"),
-  join(root, "dsh-java-desktop/resources/agent/dsh-java-app.jar"),
+  join(root, "dsh-desktop/resources/agent/dsh-java-app.jar"),
   sha256,
 );
 
