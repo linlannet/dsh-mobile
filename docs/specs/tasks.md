@@ -11,7 +11,7 @@
 
 ### 0.1 输入说明与约束
 
-1. 本阶段仓库中 **未发现独立 `design.md`**。任务中的目录、接口与文件路径均取自 `../0.2.1/debug_spec.md` 第 4/5/6 章、附录 A–F，以及本次对 `dsh-desktop`、`dsh-java`、`legacy/kmp` 的实读核验；若后续补充设计文档，以其为准并回写本清单。
+1. 本阶段仓库中 **未发现独立 `design.md`**。任务中的目录、接口与文件路径均取自 `../0.2.1/spec.md` 第 4/5/6 章、附录 A–F，以及本次对 `dsh-desktop`、`dsh-java`、`legacy/kmp` 的实读核验；若后续补充设计文档，以其为准并回写本清单。
 2. **UI 单一事实源**：唯一 React 工程为 `dsh-desktop`。`dsh-mobile` 只承载壳工程、桥实现与产物副本，**不得新建第二个 React 入口工程**（禁止 `mobile/src/*.tsx` 之类的分叉）。
 3. **产物消费方式**：`dsh-desktop` 构建一次 → CI 产出制品 → `dsh-mobile/h5-dist/`（仅 CI 注入，不入库）→ Android/iOS 通过 Tauri `frontendDist` 内嵌，HarmonyOS 通过 `rawfile/h5/` 内嵌。
 4. **legacy 定位**：`dsh-mobile/legacy/kmp/` 为冻结区，不参与构建。SSH/Relay/安全存储/扫码实现**仅作行为参考**，不复用 Kuikly UI、不复用 KMP 协议层。

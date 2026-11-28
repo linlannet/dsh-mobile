@@ -8,7 +8,7 @@
 
 ### 新增
 - 0.2.2 版本文档四件套：`spec.md`、`design.md`、`tasks.md`、`release-v0.2.2-development-notes.md`
-- 四份横向专题迁入 `docs/0.2.2/appendix/` 并在四件套中引用：`capability_matrix.md`（新增 branding 能力域）、`ui_reuse_inventory.md`（33 组件 + App）、`legacy_reference_mapping.md`、`debug_spec.md`
+- 四份横向专题迁入 `docs/0.2.2/appendix/` 并在四件套中引用：`capability_matrix.md`（新增 branding 能力域）、`ui_reuse_inventory.md`（33 组件 + App）、`legacy_reference_mapping.md`、`spec.md`
 - Harness LOGO 图标同步：`dsh-desktop/src-tauri/icons` → mobile 全量 57 文件；Harmony `app_icon`×2、`startIcon`（128）、H5 `dsh-icon`（256）、`public/dsh-icon.png`（256）
 - H5 缓存刷新：`dsh-icon.png?v=20261128`（H5 `index.html`、入口 JS、desktop `index.html`/`Sidebar`）
 
@@ -27,7 +27,7 @@
 
 ### 新增
 - 归档多端验收、能力矩阵、版本矩阵、桥协议与调试文档至 `docs/0.2.1/`
-- 新增四份设计基线：`capability_matrix.md`、`ui_reuse_inventory.md`、`legacy_reference_mapping.md`、`debug_spec.md`
+- 新增四份设计基线：`capability_matrix.md`、`ui_reuse_inventory.md`、`legacy_reference_mapping.md`、`spec.md`
 
 ### 说明
 - 本版为文档基线；壳版本声明在 0.2.2 统一升级，避免 0.2.0 → 0.2.2 之间出现配置断层

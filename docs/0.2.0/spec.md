@@ -4,7 +4,7 @@
 >
 > 本规格定义 `dsh-mobile` 在 v0.2.0 范围内的全部需求。事实来源为：本仓库实际代码与脚本（`src-tauri/`、`harmony/`、`miniapp/`、`scripts/`）、`docs/specs/mobile_app_evolution/spec.md`（多端演进总规格）、`CHANGELOG.md` 与 `../dsh-desktop` 0.2.2 产物。
 >
-> **版本范围声明**：v0.2.0 四件套统一归档于 `docs/0.2.0/`，分别为 `debug_spec.md`（本需求规格）、`design.md`（技术方案）、`tasks.md`（任务清单）、`release-v0.2.0-development-notes.md`（开发说明）。iOS 工具链配置指南见同目录 `XCode.md`。
+> **版本范围声明**：v0.2.0 四件套统一归档于 `docs/0.2.0/`，分别为 `spec.md`（本需求规格）、`design.md`（技术方案）、`tasks.md`（任务清单）、`release-v0.2.0-development-notes.md`（开发说明）。iOS 工具链配置指南见同目录 `XCode.md`。
 >
 > **依赖新增声明**：v0.2.0 **不新增第三方依赖**。壳层仅使用 Tauri 2 官方插件（`http`、`clipboard-manager`、`notification`、`deep-link`、`os`）；鸿蒙壳仅使用系统 Kit；小程序仅使用 Taro 4 既有依赖。 **不新增 Maven 模块，不内嵌 JRE/JAR**。
 >

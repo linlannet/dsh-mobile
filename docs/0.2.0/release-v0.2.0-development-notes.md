@@ -129,4 +129,4 @@
 4. **配对与凭据**：升级不清空连接配置；若服务端轮换密钥，需在移动端刷新或重新配对。
 5. **已知问题**：版本漂移与鸿蒙桥桩实现见 §5，升级后请以 `tasks.md` 第 13 组收口结果为准。
 
-> 关联文档：需求 `debug_spec.md`、实现 `design.md`、任务 `tasks.md`、iOS 工具链 `XCode.md`；完整任务与证据见 `docs/specs/mobile_app_evolution/`。
+> 关联文档：需求 `spec.md`、实现 `design.md`、任务 `tasks.md`、iOS 工具链 `XCode.md`；完整任务与证据见 `docs/specs/mobile_app_evolution/`。

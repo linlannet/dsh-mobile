@@ -1,7 +1,7 @@
 # 能力矩阵（单一来源）· v0.2.2
 
 > 状态口径：FULL = 完整可用；DEGRADED = 降级可用；NONE = 不支持（入口隐藏或置灰）。
-> 与 `debug_spec.md` 附录逐项对齐；新增能力必须同步更新本表。
+> 与 `spec.md` 附录逐项对齐；新增能力必须同步更新本表。
 > 基线：`dsh-desktop 0.2.3` 的 H5 与图标资产；壳版本 `0.2.2`。
 
 | 能力域 | desktop | Android | iOS | HarmonyOS | 小程序 |

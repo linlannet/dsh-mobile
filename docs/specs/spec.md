@@ -27,7 +27,7 @@
 > **取代声明（重要）**
 > 本文档 **取代** `docs/specs/mobile_debug/spec.md` 中"mobile 应采用 B 方案（REST + SSE 直连 dsh-java :8090）替换 Harness JSON-RPC + WebSocket"的技术前提。
 > 新的前提是： **以 `dsh-desktop` 已验证的"壳 + React UI + 可连接 Agent Runtime"技术路径为基线进行演进，最终让同一套能力落到手机 App（以及小程序）**，形成类似 WorkBuddy 的「desktop 桌面端 + App + 小程序」多端形态。
-> `../0.2.1/debug_spec.md` 中关于"调试维度、构建现状、契约基线事实"的描述仍可作为事实参考，但其技术路线结论不再有效。
+> `../0.2.1/spec.md` 中关于"调试维度、构建现状、契约基线事实"的描述仍可作为事实参考，但其技术路线结论不再有效。
 
 ---
 
@@ -1396,7 +1396,7 @@ SHELL -> H5 : 生命周期事件（先对账）
 8. 产出**分阶段演进路线**，每阶段包含目标、主要工作、前置依赖、出口标准与回滚点；鸿蒙阶段单列为 P6，可与 iOS（P5）并行。
 9. 产出**与 `dsh-mobile` 既有资产的关系判定**，逐模块标注"保留 / 改造 / 冻结 / 废弃"，并说明理由（见附录 E）。
 10. 产出**待确认事项清单**，每项包含影响范围与默认建议，供项目负责人决策；已由平台决策关闭的事项不得再列为待确认。
-11. 文档中显式标注"取代 `../0.2.1/debug_spec.md` 中直连 dsh-java 的技术前提"，避免后续设计与实现引用失效结论。
+11. 文档中显式标注"取代 `../0.2.1/spec.md` 中直连 dsh-java 的技术前提"，避免后续设计与实现引用失效结论。
 12. 产出**事实核验清单**，至少覆盖：`@tauri-apps` 依赖文件与处数、`lib.rs` 命令数量与分类、CORS/SSE/鉴权形态、`dist` 路径引用、前端路由形态、`ohosApp` 现状与权限、存量宿主资产清单。
 
 ---
@@ -1512,7 +1512,7 @@ SHELL -> H5 : 生命周期事件（先对账）
 | iOS ATS/本地网络声明 | `Info.plist` | **改造** | 保留本地网络用途说明；按审核要求收紧 ATS，禁止无限放开 |
 | `h5App` / `miniApp` 声明 | `settings.gradle.kts` | **移除或标注无效** | 目录不存在，避免误判为已有 H5 能力 |
 | Tauri 移动图标与入口 | `../../../dsh-desktop/src-tauri/icons`、`mobile_entry_point` | **复用** | Android/iOS 壳直接使用 |
-| `../0.2.1/debug_spec.md` | `docs/specs/mobile_debug` | **保留为事实参考** | 其"直连 dsh-java"技术结论已被本文取代 |
+| `../0.2.1/spec.md` | `docs/specs/mobile_debug` | **保留为事实参考** | 其"直连 dsh-java"技术结论已被本文取代 |
 
 # 附录 F：HarmonyOS 壳验收清单（方案 1）
 

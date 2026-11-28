@@ -399,7 +399,7 @@
   - 验收：预检脚本退出码正确；`npm run ios:init` 可执行。
 - [ ] **13.8 四件套归档与交叉校验**
   - 级别：可选 ｜ 依赖：13.1–13.7 ｜ 文件：`docs/0.2.0/`
-  - 要求：`debug_spec.md`/`design.md`/`tasks.md`/`release-v0.2.0-development-notes.md` 齐备，统计与总清单一致。
+  - 要求：`spec.md`/`design.md`/`tasks.md`/`release-v0.2.0-development-notes.md` 齐备，统计与总清单一致。
   - 验收：四件套齐备；72/52 统计与 `mobile_app_evolution/tasks.md` 可复核。
 
 ---
@@ -414,4 +414,4 @@
 | 完成判定 | 验收命令/证据可执行且已归档 |
 | 与总清单关系 | 第 1–12 组对应 `docs/specs/mobile_app_evolution/tasks.md` 的 116 子任务；第 13 组为本版本新增 8 条 |
 
-> 交叉引用：需求见 `debug_spec.md`；实现见 `design.md`；发布结论见 `release-v0.2.0-development-notes.md`。
+> 交叉引用：需求见 `spec.md`；实现见 `design.md`；发布结论见 `release-v0.2.0-development-notes.md`。

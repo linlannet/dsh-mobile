@@ -2,7 +2,7 @@
 
 > 版本：`0.2.2` | 基线：`0.2.1` | UI 基线：`dsh-desktop 0.2.3` | Runtime 基线：`dsh-java 0.2.3`
 >
-> 专题附录：`appendix/capability_matrix.md`、`appendix/ui_reuse_inventory.md`、`appendix/legacy_reference_mapping.md`、`appendix/debug_spec.md`。
+> 专题附录：`appendix/capability_matrix.md`、`appendix/ui_reuse_inventory.md`、`appendix/legacy_reference_mapping.md`、`appendix/spec.md`。
 > 本文回答“本版怎么落地”：壳层与产物管线、图标派生、版本收口、文档结构调整与验证方式。
 
 ---
@@ -104,7 +104,7 @@ docs/
         ├── capability_matrix.md
         ├── ui_reuse_inventory.md
         ├── legacy_reference_mapping.md
-        └── debug_spec.md
+        └── spec.md
 ```
 
 规则：

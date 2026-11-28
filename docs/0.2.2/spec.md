@@ -230,7 +230,7 @@ dsh-desktop ──构建──► dist ──distribute_h5──► h5-dist/ + h
 ### 5.6.1 Business Rules
 
 1. 版本目录：`spec.md`、`design.md`、`tasks.md`、`release-v0.2.2-development-notes.md`。
-2. 专题附录：`appendix/capability_matrix.md`、`ui_reuse_inventory.md`、`legacy_reference_mapping.md`、`debug_spec.md`。
+2. 专题附录：`appendix/capability_matrix.md`、`ui_reuse_inventory.md`、`legacy_reference_mapping.md`、`spec.md`。
 3. 长期规划：`docs/specs/spec.md`、`docs/specs/tasks.md`。
 4. 四件套引用附录，不重复横向设计。
 5. 后续版本强制四件套结构。
