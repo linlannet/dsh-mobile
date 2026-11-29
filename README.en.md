@@ -10,7 +10,7 @@
 DSH multi-platform **shell project**: Android / iOS / HarmonyOS / WeChat mini-program share the **same React H5 artifact**.
 
 > The UI source of truth is `../dsh-desktop`. This repository **ships no React business source** — only shells, native bridges, build scripts and artifact consumption.
-> Specs and task plans: `docs/specs/`; version design baseline: `docs/0.2.2/`.
+> Specs and task plans: `docs/specs/` (including the **development roadmap `roadmap.md`**, task list `tasks.md`, spec `spec.md`); version design baseline: `docs/0.2.2/`.
 
 ## Platform matrix
 
@@ -29,7 +29,7 @@ dsh-mobile/
 ├── llms.txt                   LLM project summary
 ├── AGENTS.md                  coding-agent conventions
 ├── package.json               scripts and metadata
-├── docs/specs/                spec, tasks, acceptance, cleanup records
+├── docs/specs/                spec · tasks (116 items) · roadmap (development progress)
 ├── h5-dist/                   injected H5 artifact (CI download, not committed)
 ├── scripts/                   artifact checks, distribution, metadata, regression
 ├── src-tauri/                 shared Rust shell for Android/iOS (Tauri 2)
@@ -72,7 +72,9 @@ Runs: desktop build, unit tests, platform boundary, artifact metadata, absolute 
 
 ## Status
 
-- Done: single H5 artifact, transport/connection abstraction, device pairing (short code) and mobile access toggle, three shell skeletons, mini-program skeleton, artifact pipeline, one-command desktop regression.
+- Done: single H5 artifact, transport/connection abstraction, device pairing (short code) and mobile access toggle, three shell skeletons, mini-program skeleton, artifact pipeline, one-command desktop regression. **72 of 116 long-term tasks complete (62%)**.
+- Remaining 44: Android shell 13, native capabilities 8, iOS 7, Harmony bridge 6, release verification 4, CI 3, other 3.
+- **Development roadmap: [`docs/specs/roadmap.md`](docs/specs/roadmap.md)** — Stage 0 (artifact & gate closure) → Android mainline → Harmony branch → iOS → M5 release closure.
 - Blocked: Android SDK (5.x), full Xcode (7.x), DevEco + HarmonyOS device (6.x), 9.x selection (SSH / Relay / scanner), WeChat appid/secret (12.2), CI/acceptance after three-platform builds (10.5–10.7, 11.x).
 
 ## Constraints

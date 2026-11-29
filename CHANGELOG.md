@@ -7,6 +7,7 @@
 ## [0.2.2] - 2026-11-28
 
 ### 新增
+- `docs/specs/roadmap.md` 开发进度规划：基于 116 子任务（72 完成 / 44 待办）与 12 条版本收口待办，按依赖与阻塞排为 阶段 0 产物收口 → M2 Android → M3 Harmony → M4 iOS → M5 发布收口 → 可选收尾；列出每阶段任务链、并行项、出口标准与阻塞解锁条件；README 中英文导航与「当前状态」接入
 - 0.2.2 版本文档四件套：`spec.md`、`design.md`、`tasks.md`、`release-v0.2.2-development-notes.md`
 - 四份横向专题迁入 `docs/0.2.2/appendix/` 并在四件套中引用：`capability_matrix.md`（新增 branding 能力域）、`ui_reuse_inventory.md`（33 组件 + App）、`legacy_reference_mapping.md`、`spec.md`
 - Harness LOGO 图标同步：`dsh-desktop/src-tauri/icons` → mobile 全量 57 文件；Harmony `app_icon`×2、`startIcon`（128）、H5 `dsh-icon`（256）、`public/dsh-icon.png`（256）

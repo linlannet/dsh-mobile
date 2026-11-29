@@ -31,9 +31,12 @@ Layout:
 - harmony/    HarmonyOS ArkTS shell (ArkWeb + JSBridge)
 - miniapp/    Taro mini-program shell
 - scripts/    build, gate and regression scripts
-- docs/specs/mobile_app_evolution/  spec, tasks, acceptance
+- docs/specs/  spec, tasks (116 items), roadmap (progress & sequencing)
 
 Docs:
 - README.md / README.en.md
-- docs/specs/mobile_app_evolution/
+- docs/specs/spec.md  requirements
+- docs/specs/tasks.md  116 coding tasks (72 done / 44 todo)
+- docs/specs/roadmap.md  development progress & sequencing
+- docs/0.2.2/  current version SDD set (spec/design/tasks/release)
 - AGENTS.md

@@ -10,7 +10,7 @@
 DSH 多端**壳工程**：Android / iOS / HarmonyOS / 微信小程序共用**同一份 React H5 产物**。
 
 > UI 唯一事实源在 `../dsh-desktop`。本仓库 **不承载 React 业务源码**，只承载壳层、原生能力桥、构建脚本与产物消费。
-> 需求与任务规格见 `docs/specs/`；版本设计基线见 `docs/0.2.2/`。
+> 需求与任务规格见 `docs/specs/`（含**开发进度规划 `roadmap.md`**、任务清单 `tasks.md`、需求规格 `spec.md`）；版本设计基线见 `docs/0.2.2/`。
 
 ## 平台路径
 
@@ -29,7 +29,7 @@ dsh-mobile/
 ├── llms.txt                   LLM 项目摘要
 ├── AGENTS.md                  编码助手约定
 ├── package.json               脚本入口与元数据
-├── docs/specs/                需求、任务、验收、清理记录
+├── docs/specs/                spec（需求）· tasks（116 项任务）· roadmap（开发进度规划）
 ├── h5-dist/                   H5 产物注入目录（CI 下载，不入库）
 ├── scripts/                   产物检查、分发、元数据、回归、一致性校验
 ├── src-tauri/                 Android/iOS 共享 Rust 壳（Tauri 2）
@@ -72,7 +72,9 @@ node scripts/desktop_regression.mjs ../dsh-desktop .
 
 ## 当前状态
 
-- 已完成：H5 单一产物、传输/连接抽象、设备配对（短码）与移动访问开关、三端壳骨架、小程序骨架、产物流水线、桌面端一键回归。
+- 已完成：H5 单一产物、传输/连接抽象、设备配对（短码）与移动访问开关、三端壳骨架、小程序骨架、产物流水线、桌面端一键回归。长期任务 **116 项中 72 项完成**（62%）。
+- 剩余 44 项：Android 壳 13、原生能力 8、iOS 7、Harmony 桥 6、发布验证 4、CI 3、其他 3。
+- **开发进度规划见 [`docs/specs/roadmap.md`](docs/specs/roadmap.md)**：阶段 0（产物与门禁收口）→ Android 主线 → Harmony 支线 → iOS → M5 发布收口。
 - 剩余阻塞：Android SDK（5.x）、完整 Xcode（7.x）、DevEco + 鸿蒙真机（6.x）、9.x 选型（SSH/Relay/扫码）、微信 appid/secret（12.2）、三端构建跑通后的 CI/验收（10.5–10.7、11.x）。
 
 ## 约束
