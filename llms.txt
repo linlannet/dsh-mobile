@@ -38,5 +38,7 @@ Docs:
 - docs/specs/spec.md  requirements
 - docs/specs/tasks.md  116 coding tasks (72 done / 44 todo)
 - docs/specs/roadmap.md  development progress & sequencing
+- docs/specs/ios-checklist.md  iOS 7.1-7.7 + 9.4 step-by-step execution
+- docs/specs/miniapp-checklist.md  mini-program 12.1-12.3 step-by-step execution
 - docs/0.2.2/  current version SDD set (spec/design/tasks/release)
 - AGENTS.md

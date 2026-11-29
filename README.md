@@ -10,7 +10,7 @@
 DSH 多端**壳工程**：Android / iOS / HarmonyOS / 微信小程序共用**同一份 React H5 产物**。
 
 > UI 唯一事实源在 `../dsh-desktop`。本仓库 **不承载 React 业务源码**，只承载壳层、原生能力桥、构建脚本与产物消费。
-> 需求与任务规格见 `docs/specs/`（含**开发进度规划 `roadmap.md`**、任务清单 `tasks.md`、需求规格 `spec.md`）；版本设计基线见 `docs/0.2.2/`。
+> 需求与任务规格见 `docs/specs/`（含**开发进度规划 `roadmap.md`**、任务清单 `tasks.md`、需求规格 `spec.md`、**iOS 执行清单 `ios-checklist.md`**、**小程序执行清单 `miniapp-checklist.md`**）；版本设计基线见 `docs/0.2.2/`。
 
 ## 平台路径
 
