@@ -1,0 +1,43 @@
+.sessions {
+  padding: 24px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sessions-empty {
+  padding: 40px 24px;
+  text-align: center;
+  color: #87878a;
+  font-size: 24px;
+}
+
+.session-item {
+  padding: 24px 26px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(21, 25, 40, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.session-title {
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.session-preview {
+  font-size: 24px;
+  color: #606060;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.session-meta {
+  font-size: 22px;
+  color: #87878a;
+}

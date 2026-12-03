@@ -241,6 +241,22 @@ dsh-desktop ──构建──► dist ──distribute_h5──► h5-dist/ + h
 2. [附录] → [四份专题存在且被引用]
 3. [docs/specs] → [保留长期规划]
 
+## **5.7 移动端 UI 重设计（iOS / Apple HIG）**
+
+### **5.7.1 Business Rules**
+
+1. **导航形态**：底部 3 Tab（对话/数字人/设置）+ 顶部 NavigationBar；设置完全用 Tab + 二级页替代桌面侧栏入口。
+2. **会话**：列表保留项目分组，支持大标题、搜索、下拉刷新、右滑删除；详情为消息流 + `ComposerBar`。
+3. **视觉**：跟随系统（语义色）；8pt 网格、16pt 边距、12/16pt 圆角、44×44pt 触摸目标；导航栏 44pt、Tab 49pt、安全区与键盘避让。
+4. **单一 H5**：仅新增移动布局壳组件（TabBar/NavBar/ListSection/ListRow/Sheet/Composer/Swipe/Segmented），不新增依赖，禁止第二套 UI；桌面布局不受影响。
+5. **本版交付**：计划与高保真预览（见 `ui-redesign-plan.md`、`appendix/ui-preview.html`、`appendix/ui-preview-hig.png`）；编码按 P0–P4 分期执行（见 `tasks.md` §8）。
+
+### **5.7.2 Acceptance Criteria**
+
+1. [查看计划] → [`ui-redesign-plan.md` 含已确认结论与分期]
+2. [查看预览] → [浅色 4 屏 + 深色 2 屏 + 设计规范摘录]
+3. [编码阶段] → [按 P0–P4 执行，桌面布局与交互不受影响]
+
 ---
 
 # 6. 数据与安全约束
@@ -262,6 +278,7 @@ dsh-desktop ──构建──► dist ──distribute_h5──► h5-dist/ + h
 5. 门禁脚本通过（依赖安装后）。
 6. 四端壳可加载同一 H5；桥白名单生效。
 7. 版本目录四件套 + 四份专题附录齐全；CHANGELOG 同步。
+8. 移动端 UI 重设计计划与高保真预览已归档（`ui-redesign-plan.md`、`appendix/ui-preview*`），编码按 P0–P4 分期推进。
 
 ---
 
@@ -274,6 +291,7 @@ dsh-desktop ──构建──► dist ──distribute_h5──► h5-dist/ + h
 | 真机闭环 | 未执行 | 工具链就绪后 |
 | 小程序登录 | 客户端+后端已具备 | 微信 AppID/Secret 与真机验收 |
 | 产物重分发 | 待执行 | desktop 重建后 |
+| 移动 UI 重设计编码 | 计划与预览完成 | 按 P0–P4 分期编码 |
 
 ---
 
@@ -287,3 +305,4 @@ dsh-desktop ──构建──► dist ──distribute_h5──► h5-dist/ + h
 | 4 | 四端壳与桥 | §5.4 | 已实现 |
 | 5 | 发布门禁 | §5.5 | 脚本已备，未执行 |
 | 6 | 文档四件套 + 附录 | §5.6 | 本版收口 |
+| 27 | 移动端 UI 重设计（计划/预览） | §5.7 | 预览已归档，编码按 P0–P4 待办 |

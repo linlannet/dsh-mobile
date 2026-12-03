@@ -27,6 +27,25 @@ npm run build:weapp     # 产物在 miniapp/dist
 
 详见 `src/sdk/README.md`。
 
+## 配置
+
+| 项 | 位置 | 当前值 |
+| --- | --- | --- |
+| `BASE_URL` | `config/dev.ts` / `config/prod.ts` 的 `defineConstants` | dev `http://127.0.0.1:8090`；prod `https://dsh.example.com`（需替换为正式域名） |
+| 小程序 AppID | `project.config.json` 的 `appid` | `touristappid`（需替换为真实 AppID） |
+| 服务端凭证 | dsh-java `DSH_MINIAPP_WECHAT_APPID` / `DSH_MINIAPP_WECHAT_SECRET` | 未配置时登录返回 `50300` |
+
+> `BASE_URL` 通过 `src/config.ts` 暴露为 `baseUrl`，页面不再硬编码地址。
+> `127.0.0.1` 仅适用于微信开发者工具；真机调试需局域网 HTTPS 或公网域名，并在开发者工具关闭域名校验。
+
+## 页面
+
+| 页面 | 路径 | 说明 |
+| --- | --- | --- |
+| 首页 | `pages/index/index` | 服务器地址、微信登录、登录状态、进入会话 |
+| 会话列表 | `pages/sessions/index` | `GET /api/harness/console/sessions`，点击进入对话 |
+| 对话 | `pages/chat/index` | 消息加载 + 文本追问（同步接口 + 轮询对账） |
+
 ## 域名白名单与登录态
 
 1. 微信公众平台 → 开发管理 → 服务器域名：配置 Agent 的 **HTTPS** 域名（小程序仅允许 HTTPS）。

@@ -12,6 +12,7 @@
 2. **Harness LOGO 同步**：desktop → mobile 57 文件、Harmony 4 张、H5/public 256。
 3. **缓存刷新**：前端引用 `dsh-icon.png?v=20261128`。
 4. **文档结构收口**：版本目录回到四件套，四份横向专题移入 `appendix/`。
+5. **移动端 UI 重设计（iOS / Apple HIG）**：底部 3 Tab（对话/数字人/设置）、单列设置、语义色/触摸目标等设计令牌；本版交付计划与高保真预览（编码按 P0–P4 分期，见 `tasks.md` §8）。
 
 ## 2. 交付明细
 
@@ -23,6 +24,8 @@
 | Harmony 图标 | `AppScope/.../app_icon.png`、`entry/.../app_icon.png`、`startIcon.png`、H5 `dsh-icon.png` | 128 / 128 / 128 / 256 |
 | 前端缓存 | desktop `index.html`/`Sidebar`、H5 `index.html`/入口 JS | `?v=20261128` |
 | 文档 | `docs/0.2.2/` | 四件套 + `appendix/` 四专题 |
+| UI 重设计计划 | `ui-redesign-plan.md` | 已确认结论、IA、设计令牌、P0–P4 分期 |
+| UI 高保真预览 | `appendix/ui-preview.html` / `ui-preview-hig.png` | 浅色 4 屏 + 深色 2 屏 + 设计规范摘录 |
 
 ## 3. 文档结构调整
 
@@ -55,6 +58,7 @@
 4. **Harmony 图标 128×128**：高分辨率设备可能偏糊。
 5. **品牌文案未替换**：仍显示 `DSH Mobile`。
 6. **小程序登录**：服务端与客户端已具备，但缺微信 AppID/AppSecret，返回 50300。
+7. **UI 重设计进行中**：P0（导航骨架/Tab）与 P2（设置单列）已完成并在模拟器验证；P1 残项（下拉刷新/右滑/Composer 重排）、P3（审批/产物 Sheet）、P4 待做。
 
 ## 6. 升级与回滚
 

@@ -23,7 +23,7 @@
 
 ## A. 配置与域名白名单（12.2 前置）
 
-- [ ] **A.1 建立 base_url 配置**
+- [x] **A.1 建立 base_url 配置**
   - 文件：`miniapp/config/dev.ts`、`miniapp/config/prod.ts`
   - 改动：`defineConstants` 增加 `BASE_URL`（dev 指向本地/测试 HTTPS；prod 指向正式域名）
   - 用法：页面 `import { BASE_URL } from "@/config"` 或 Taro 全局变量
@@ -32,7 +32,7 @@
   - 文件：`miniapp/project.config.json`
   - 改动：`appid` 改为真实小程序 AppID
   - 验收：`grep touristappid` 无结果
-- [ ] **A.3 域名白名单清单**
+- [x] **A.3 域名白名单清单**
   - 文件：`miniapp/README.md`（新增「域名白名单」小节）
   - 内容：列出需在微信公众平台 → 开发管理 → 服务器域名 配置的 request 合法域名（HTTPS）、socket 合法域名（如无 WebSocket 可留空）
   - 验收：清单与实际 `BASE_URL` 一致；文档说明"本地调试可在开发者工具关闭域名校验"
@@ -45,15 +45,15 @@
 
 ## B. 登录态与会话安全（12.2）
 
-- [ ] **B.1 会话有效期校验**
+- [x] **B.1 会话有效期校验**
   - 文件：`miniapp/src/sdk/auth.ts`
   - 改动：`current_session()` 增加 `expiresAt` 检查，过期自动 `clear_session()` 并返回 null
   - 验收：构造过期 session 测试返回 null
-- [ ] **B.2 登录态失效恢复不丢草稿**
+- [x] **B.2 登录态失效恢复不丢草稿**
   - 文件：`miniapp/src/pages/index/index.tsx`（及后续对话页）
   - 改动：401/会话过期时先保存草稿到 `Taro.setStorageSync("dsh-miniapp-draft", ...)`，再重新登录，登录后恢复草稿
   - 验收：模拟过期后重登，草稿内容保留
-- [ ] **B.3 不使用长期主凭据**
+- [x] **B.3 不使用长期主凭据**
   - 文件：`miniapp/src/sdk/auth.ts`、`http.ts`
   - 改动：仅使用服务端签发的短期 `token`（`expiresAt`），不存储设备 Bearer Token / API Key
   - 验收：`grep -i "api_key\|device_token" miniapp/src` 无结果
@@ -68,15 +68,15 @@
 
 > 目标：会话列表 + 消息查看 + 文本追问 + 简版审批，不复制桌面 UI。
 
-- [ ] **C.1 会话列表页**
+- [x] **C.1 会话列表页**
   - 文件：`miniapp/src/pages/sessions/index.tsx`（新建）+ `app.config.ts` 注册路由
   - 改动：调 `/api/sessions`（或后端实际路径）显示列表，点击进入对话页
   - 验收：真机预览可见会话列表；无数据有空态
-- [ ] **C.2 对话页：消息展示**
+- [x] **C.2 对话页：消息展示**
   - 文件：`miniapp/src/pages/chat/index.tsx`（新建）
   - 改动：调 `/api/sessions/{id}/timeline`，显示消息列表（role/content/时间）
   - 验收：消息按序展示；长文本折叠
-- [ ] **C.3 对话页：文本追问（降级为提交 + 轮询对账）**
+- [x] **C.3 对话页：文本追问（降级为提交 + 轮询对账）**
   - 文件：同上
   - 改动：`POST /api/sessions/{id}/message` 提交；用 `setInterval` 轮询 timeline（建议 3s）对新 seq 消息；不使用 WebSocket/SSE
   - 验收：发送后 3 秒内可见回复；无重复消息（按 seq 去重）
@@ -84,7 +84,7 @@
   - 文件：同上
   - 改动：识别 timeline 中的 `approval`/`question` 事件，渲染"允许/拒绝"按钮，调 `/api/approvals/{id}` 提交
   - 验收：审批按钮可点；提交后状态更新；无审批权限时隐藏
-- [ ] **C.5 能力降级入口**
+- [x] **C.5 能力降级入口**
   - 文件：各页面
   - 改动：文件/Git/插件/数字人编排入口隐藏，或显示"请在 App 中打开"引导
   - 验收：小程序端无死链；引导文案清晰
@@ -114,13 +114,13 @@
 
 ## E. 包体与门禁（12.3）
 
-- [ ] **E.1 运行 `npm run typecheck`**
+- [x] **E.1 运行 `npm run typecheck`**
   - 命令：`cd miniapp && npm install && npm run typecheck`
   - 验收：通过（当前 `node_modules` 未装）
-- [ ] **E.2 运行 `npm run build:weapp`**
+- [x] **E.2 运行 `npm run build:weapp`**
   - 命令：同上
   - 验收：`miniapp/dist/` 产出
-- [ ] **E.3 包体门禁**
+- [x] **E.3 包体门禁**
   - 命令：`node scripts/check_size.mjs`
   - 验收：主包 ≤2MB、总包 ≤20MB；超标时按提示裁剪
 - [ ] **E.4 真机预览全流程**

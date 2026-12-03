@@ -36,9 +36,27 @@ export async function login(base_url: string): Promise<miniapp_session> {
   return payload.data;
 }
 
+/**
+ * 读取会话；过期或格式异常时立即清理并返回 null。
+ * 只保存服务端签发的短期 token，不保存设备 Bearer Token 或 API Key。
+ */
 export function current_session(): miniapp_session | null {
   const value = Taro.getStorageSync(SESSION_KEY) as miniapp_session | "";
-  return value && value.token ? value : null;
+  if (!value || !value.token || !value.expiresAt) {
+    return null;
+  }
+  const expires = parse_expiry(value.expiresAt);
+  if (expires === null || expires <= Date.now()) {
+    clear_session();
+    return null;
+  }
+  return value;
+}
+
+function parse_expiry(value: string): number | null {
+  const normalized = value.includes("T") ? value : value.replace(" ", "T");
+  const timestamp = Date.parse(normalized);
+  return Number.isNaN(timestamp) ? null : timestamp;
 }
 
 export function clear_session(): void {
@@ -51,6 +69,6 @@ export function clear_session(): void {
  */
 export async function request_subscribe(tmpl_ids: string[]): Promise<boolean> {
   if (tmpl_ids.length === 0) return false;
-  const result = await Taro.requestSubscribeMessage({ tmplIds: tmpl_ids });
+  const result = await Taro.requestSubscribeMessage({ tmplIds: tmpl_ids, entityIds: [] });
   return Object.values(result).some((value) => value === "accept");
 }

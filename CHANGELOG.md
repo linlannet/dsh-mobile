@@ -2,9 +2,29 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/) 约定。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
-> **本仓库是多端壳工程**：Android/iOS（Tauri 2 Mobile）、HarmonyOS（ArkTS/ArkUI + ArkWeb）、微信小程序（Taro）共用同一份来自 `dsh-desktop` 的 React H5 产物。**本仓库不承载 React 业务源码**，只承载壳层、原生桥、构建脚本与产物消费；UI 事实源见 `../dsh-desktop`。移动端不内嵌 JRE/JAR，通过连接既有 Agent 承载点（桌面端托管 / 局域网自建 / 云侧 HTTPS）使用智能体能力。
 
-## [0.2.2] - 2026-11-28
+> **本仓库是多端壳工程**：Android/iOS（Tauri 2 Mobile）、HarmonyOS（ArkTS/ArkUI + ArkWeb）、微信小程序（Taro）共用同一份来自 `dsh-desktop` 的 React H5 产物。**本仓库不承载 React 业务源码**，只承载壳层、原生桥、构建脚本与产物消费；UI 事实源见 `../dsh-desktop`。移动端不内嵌 JRE/JAR，H5 只认 `/api/harness/**` 兼容面，经「设置 → 服务」远程连接 **dsh-java（Java 内核）或 dsh-rust（Rust 内核）** 承载点使用智能体能力。
+
+## [0.2.2] - 2026-12-02
+
+### 增量收口（2026-12-02）
+
+#### 新增
+- iOS CI 零 secrets 自动构建：`.github/workflows/ios_build.yml` 重写为**模拟器 `.app`** 流水线——修复跨 workflow `download-artifact` 必失败问题（H5 改为 workflow 内自包含构建），无签名 xcodebuild 产出 x86_64（Intel Mac）+ arm64（Apple Silicon）双架构模拟器包；push `v*` tag 或手动触发；生产 IPA 需证书后另加签名 job。模拟器 `.app` 不适用 45MB IPA 门禁
+- **内核可选（dsh-java / dsh-rust）已实测**：dsh-rust 0.2.3（契约冻结 1.0.0）——移动端 18 个端点响应形态全兼容、SSE 对话流 `meta→chunk→done` 通过、模型保存端点（`POST /api/harness/settings/models`）可用；mobile **零代码改动**即可在两内核间切换；鸿蒙 ArkWeb 壳与小程序无进程机制，仅支持远程内核模式；端侧内嵌 Rust sidecar（对标桌面 ManagedRust）为 **0.3.0 候选方向**（Android 需 jniLibs 伪装 `.so`、iOS 有审核与包体压力），未拍板不做
+- README 中英双语刷新：双内核定位、新增「内核与连接」小节、iOS CI 与离线构建路径、约束补「移动端不内嵌智能体服务」（2026-11-29 架构拍板）
+
+#### 修复
+- 平台边界违规清理（桌面回归首次全量暴露）：`dsh-desktop/src/platform/deeplink.ts` 落地——深链监听迁入平台层合规封装（浏览器/未声明 scheme 环境降级 noop），`App.tsx` 不再直连 `@tauri-apps/plugin-deep-link`；`emis-oidc.ts` 两处注释文案修正；`check:boundary` 67 文件全过
+- 跨仓一致性脚本加固：`check_release_consistency.mjs` 的 exec JAR 版本改为从 target 目录动态解析（不再硬编码版本号，升版不再腐化脚本）；desktop 内嵌 / 主工程 target / `dsh-java-release`（根 + dist）**三处 0.2.3 JAR 哈希一致**
+- **11 项桌面一键回归首次全量跑通（全绿）**：桌面构建（含 tsc）、单测/契约测试、平台边界、产物元数据、绝对路径、体积、安全、离线、H5 静态闭环、宿主投递、跨仓库一致性
+
+#### 收口（解决本版已知限制）
+- H5 产物重建：`dsh-desktop` 最新构建（含边界修复）重新分发双宿主（`content_hash=b395d627…` 两宿主一致），`artifact_manifest.json` 重算并核对 `dsh-icon.png` / `index.html` 哈希
+- 产物门禁四项（artifact/体积/安全/离线）全部通过：首屏 1374.8KB、完整 3906.3KB（限额 1MB/4MB gzip 内），无远程脚本、无 CDN 依赖
+
+### 修复
+- iOS 离线构建（无网络 / 无 Developer Team 环境）：新增 `scripts/ios-build-offline.sh`，处理三处环境问题——Homebrew Rust 缺 iOS target（用 rustup 工具链 + 从下载缓存手动补 `x86_64-apple-ios`/`aarch64-apple-ios-sim` std）、SwiftPM `swift-rs` build script 联网 clone github 失败（把 `org.swift.swiftpm/repositories/swift-rs-*` 的 origin 指向本地自身并清 FETCH_HEAD）、archive 需签名（改为 xcodebuild 直接 build 模拟器 .app，跳过 archive/IPA）。已验证模拟器 `.app` 内嵌新版 H5（含移动端导航/设置页修复）
 
 ### 新增
 - `docs/specs/roadmap.md` 开发进度规划：基于 116 子任务（72 完成 / 44 待办）与 12 条版本收口待办，按依赖与阻塞排为 阶段 0 产物收口 → M2 Android → M3 Harmony → M4 iOS → M5 发布收口 → 可选收尾；列出每阶段任务链、并行项、出口标准与阻塞解锁条件；README 中英文导航与「当前状态」接入
@@ -23,10 +43,11 @@
 - 基线指向 `dsh-desktop 0.2.3`（图标/H5）与 `dsh-java 0.2.3`（Agent Runtime）；文档统一使用 `dsh-desktop` 名称；长期规划保留在 `docs/specs/`
 
 ### 待办与已知限制
-- `harmony/.../h5/artifact_manifest.json` 哈希未重算：`dsh-icon.png` 与 `index.html` 已在本次替换，清单仍为 2026-11-06 构建，需重新生成并分发
-- H5 产物仍为 2026-11-06 构建；需从 `dsh-desktop` 重新构建后执行 `distribute_h5.mjs` 与一致性校验
-- 构建/体积/安全/一致性脚本未执行（`node_modules` 未安装）
+- `harmony/.../h5/artifact_manifest.json` 哈希未重算 → **已解决（2026-12-02）**：随 H5 重建重算，关键文件哈希核对一致
+- H5 产物仍为 2026-11-06 构建 → **已解决（2026-12-02）**：重建并重分发双宿主
+- 构建/体积/安全/一致性脚本未执行（`node_modules` 未安装）→ **已解决（2026-12-02）**：门禁四项与 11 项桌面回归全绿
 - Harmony 图标沿用 128×128；品牌文案 `DSH Mobile` 本版未替换
+- 剩余 0.2.2 待办：P1 对话页残项（下拉刷新/右滑删除/Composer 重排）、P4 品质（动态字体/VoiceOver/转场）、三端真机回归（待工具链）、小程序真机（待 AppID/AppSecret + 后端 `mini_` 令牌）、品牌新命名与 Harmony 图标升级（待确认）、应用商店材料（待真机）；详见 `docs/0.2.2/tasks.md`（36/44）
 
 ## [0.2.1] - 2026-11-27
 

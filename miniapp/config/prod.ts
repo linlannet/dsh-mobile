@@ -4,6 +4,8 @@ export default defineConfig({
   env: {
     NODE_ENV: '"production"',
   },
-  defineConstants: {},
+  defineConstants: {
+    BASE_URL: JSON.stringify("https://dsh.example.com"),
+  },
   mini: {},
 });

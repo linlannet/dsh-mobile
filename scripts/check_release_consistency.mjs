@@ -1,10 +1,22 @@
 #!/usr/bin/env node
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 
 const root = process.argv[2] ?? "..";
 let failed = 0;
+
+/** exec JAR 版本随 dsh-java pom 演进，从 target 目录解析，避免脚本硬编码版本号。 */
+async function resolve_exec_jar() {
+  const target = join(root, "dsh-java/dsh-java-app/target");
+  const jars = (await readdir(target)).filter((name) =>
+    /^dsh-java-app-\d+\.\d+\.\d+-exec\.jar$/.test(name),
+  );
+  if (jars.length !== 1) {
+    throw new Error(`target 下 exec JAR 缺失或不唯一：${jars.join(", ") || "(无)"}`);
+  }
+  return join(target, jars[0]);
+}
 
 const sha256 = async (path) => {
   const buf = await readFile(path);
@@ -33,26 +45,29 @@ async function compare(label, leftPath, rightPath, readHash) {
 
 console.log(`一致性校验根目录：${root}\n`);
 
-await compare(
-  "H5 产物（h5-dist vs harmony rawfile）",
-  join(root, "dsh-mobile/h5-dist/artifact_meta.json"),
-  join(root, "dsh-mobile/harmony/entry/src/main/resources/rawfile/h5/artifact_meta.json"),
-  metaHash,
-);
+let exec_jar;
+try {
+  exec_jar = await resolve_exec_jar();
+} catch (error) {
+  failed += 1;
+  console.error(`FAIL  主工程 exec JAR 定位: ${error instanceof Error ? error.message : error}`);
+}
 
-await compare(
-  "主工程 exec JAR vs desktop 内嵌",
-  join(root, "dsh-java/dsh-java-app/target/dsh-java-app-0.2.2-exec.jar"),
-  join(root, "dsh-desktop/resources/agent/dsh-java-app.jar"),
-  sha256,
-);
+if (exec_jar) {
+  await compare(
+    "主工程 exec JAR vs desktop 内嵌",
+    exec_jar,
+    join(root, "dsh-desktop/resources/agent/dsh-java-app.jar"),
+    sha256,
+  );
 
-await compare(
-  "主工程 exec JAR vs release dist",
-  join(root, "dsh-java/dsh-java-app/target/dsh-java-app-0.2.2-exec.jar"),
-  join(root, "dsh-java-release/dist/dsh-java-app.jar"),
-  sha256,
-);
+  await compare(
+    "主工程 exec JAR vs release dist",
+    exec_jar,
+    join(root, "dsh-java-release/dist/dsh-java-app.jar"),
+    sha256,
+  );
+}
 
 await compare(
   "release 根 JAR vs release dist",

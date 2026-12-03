@@ -1,12 +1,14 @@
 import { Button, Input, Text, View } from "@tarojs/components";
+import Taro from "@tarojs/taro";
 import { useState } from "react";
+import { baseUrl } from "../../config";
 import { clear_session, current_session, login, type miniapp_session } from "../../sdk/auth";
 import "./index.scss";
 
 type login_status = "idle" | "loading" | "ok" | "error";
 
 export default function Index() {
-  const [base_url, set_base_url] = useState("https://");
+  const [base_url, set_base_url] = useState(baseUrl);
   const [status, set_status] = useState<login_status>("idle");
   const [message, set_message] = useState("");
   const [session, set_session] = useState<miniapp_session | null>(current_session());
@@ -69,9 +71,14 @@ export default function Index() {
       </View>
 
       {session ? (
-        <Button type="warn" onClick={on_logout}>
-          退出登录
-        </Button>
+        <View className="index-actions">
+          <Button type="primary" onClick={() => Taro.navigateTo({ url: "/pages/sessions/index" })}>
+            进入会话
+          </Button>
+          <Button type="warn" onClick={on_logout}>
+            退出登录
+          </Button>
+        </View>
       ) : (
         <Button type="primary" loading={status === "loading"} onClick={on_login}>
           微信登录

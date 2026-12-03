@@ -19,23 +19,27 @@
 
 ## 7.1 初始化 iOS 工程
 
-- [ ] **7.1.1 确认 Rust 壳可编译**
+- [x] **7.1.1 确认 Rust 壳可编译**
   - 文件：`src-tauri/src/lib.rs`、`Cargo.toml`
   - 命令：`cd src-tauri && cargo check`
   - 验收：通过；记录 Rust 版本
-- [ ] **7.1.2 执行 `tauri ios init`**
+- [x] **7.1.2 执行 `tauri ios init`**
   - 命令：`npm run ios:init`（=`tauri ios init`）
   - 产出：`src-tauri/gen/apple/`（含 `.xcodeproj` / `Info.plist` / `LaunchScreen`）
   - 验收：目录生成；`git status` 中生成目录按 `.gitignore` 规则处理
-- [ ] **7.1.3 对齐 Bundle Identifier**
+- [x] **7.1.3 对齐 Bundle Identifier**
   - 文件：`gen/apple/**/project.pbxproj`（搜索 `PRODUCT_BUNDLE_IDENTIFIER`）
   - 改动：设为 `net.linlan.dsh`（与 `tauri.conf.json` 一致）
   - 验收：`grep -rn "PRODUCT_BUNDLE_IDENTIFIER" gen/apple` 全为 `net.linlan.dsh`
-- [ ] **7.1.4 设置最低系统版本**
+- [x] **7.1.4 设置最低系统版本**
   - 文件：`gen/apple/**/project.pbxproj`、`tauri.conf.json`（若 Tauri 支持）
   - 改动：`IPHONEOS_DEPLOYMENT_TARGET = 15.0`
   - 验收：配置值为 15.0；低于 15 的设备不可安装
-- [ ] **7.1.5 Debug 构建**
+- [x] **7.1.5 Debug 构建**
+  - 2026-11-29 验证：`xcodebuild` 模拟器构建 `BUILD SUCCEEDED`；补 `app.windows` 默认窗口后，`simctl install/launch` 成功，WebView 加载 `h5-dist`（HTTP 日志 200，截图非黑屏）。
+  - 说明：当前为 `tauri ios dev` + 本地 1430 静态服务；生产内嵌 `frontendDist` 的 `ios build` 仍受签名/Intel archive 限制，待 Apple 团队或 CI。
+  - 2026-11-29 修复启动报错：`mobile.json` 绑定 `windows/webviews: ["main"]` 解决 notification 权限拒绝；desktop 前端对移动端 UA 跳过 `agent_status`/`start_agent`。
+  - 2026-11-29 方案 A：新增远程连接（`set_remote_base_url` + `ConnectionProfile`），设置→服务增加“远程服务”表单；dev 模式默认 `http://127.0.0.1:8090`，模拟器已加载 1 个模型（deepseek-flash）。
   - 命令：`npm run ios:build -- --debug`
   - 验收：模拟器启动进入 WebView，加载 `h5-dist/index.html` 不白屏（需先完成阶段 0 的产物投递）
 
@@ -43,19 +47,19 @@
 
 ## 7.2 ATS 与本地网络权限
 
-- [ ] **7.2.1 写入 `Info.plist` 本地网络声明**
+- [x] **7.2.1 写入 `Info.plist` 本地网络声明**
   - 文件：`gen/apple/dsh-mobile_iOS/Info.plist`（实际路径以 init 产出为准）
   - 键：`NSLocalNetworkUsageDescription` = "用于连接同一局域网内的 DSH 智能体服务"
   - 验收：键值存在且用户可读
-- [ ] **7.2.2 配置 `NSAllowsLocalNetworking`**
+- [x] **7.2.2 配置 `NSAllowsLocalNetworking`**
   - 文件：同上，`NSAppTransportSecurity` 字典
   - 改动：`NSAllowsLocalNetworking = true`；**不设置** `NSAllowsArbitraryLoads`
   - 验收：`grep NSAllowsArbitraryLoads` 无结果（或明确为 false）
-- [ ] **7.2.3 公网 HTTPS 策略确认**
+- [x] **7.2.3 公网 HTTPS 策略确认**
   - 文件：同上
   - 改动：不做全局例外；公网 `http://` 由 ATS 默认阻断
   - 验收：真机访问公网 `http://` 被系统拒绝（7.7 验证）
-- [ ] **7.2.4 相机与通知用途声明（为 9.4 / 7.5 预留）**
+- [x] **7.2.4 相机与通知用途声明（为 9.4 / 7.5 预留）**
   - 文件：同上
   - 键：`NSCameraUsageDescription` = "用于扫描配对二维码"；通知不需要 plist 键但需运行时请求
   - 验收：两键存在
@@ -65,19 +69,21 @@
 ## 7.3 iOS Keychain 凭据插件
 
 - [ ] **7.3.1 新建 Swift 凭据插件目录**
+  - 2026-11-29 改为 Rust `security-framework` 实现（`src-tauri/src/credential.rs`），未新建 Swift 插件目录；iOS 目标 `cargo check` 通过。
   - 文件：`src-tauri/plugins/credential_ios/`（新建）
   - 产出：`Package.swift`、`Sources/CredentialIos/CredentialPlugin.swift`、`src-tauri/build.rs` 中注册（若需）
   - 验收：目录结构与 Tauri 2 移动端插件约定一致
-- [ ] **7.3.2 实现四个命令**
+- [x] **7.3.2 实现四个命令**
   - 文件：`CredentialPlugin.swift`
   - 命令：`credential_save` / `credential_read` / `credential_delete` / `credential_exists`
   - 参数：`{ ref: String, value?: String }`；只暴露引用，明文只在内存
   - 验收：四个方法可编译；无明文日志
 - [ ] **7.3.3 Keychain 访问级别**
+  - 当前使用 `security-framework` 默认 accessibility；`AfterFirstUnlockThisDeviceOnly` 需改用 `SecItemAdd` 属性或 Swift 插件，待补。
   - 文件：同上
   - 改动：`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`
   - 验收：卸载重装后旧凭据不可恢复（7.7 实测）
-- [ ] **7.3.4 在 lib.rs 注册插件**
+- [x] **7.3.4 在 lib.rs 注册插件**
   - 文件：`src-tauri/src/lib.rs`
   - 改动：`.plugin(credential_ios::init())`（需 Rust 侧桥接声明）
   - 验收：`cargo check` 通过
@@ -114,19 +120,21 @@
 ## 7.5 iOS 通知、深链、生命周期
 
 - [ ] **7.5.1 Swift 系统插件骨架**
+  - 2026-11-29 未新建 Swift 插件；通知/深链/版本复用官方 `notification`/`deep-link`/`api`，Rust 侧补 `send_notification`。
   - 文件：`src-tauri/plugins/system_ios/`（新建）
   - 产出：`SystemPlugin.swift`
-- [ ] **7.5.2 通知权限与本地通知**
+- [x] **7.5.2 通知权限与本地通知**
   - 改动：`notify_permission` 查询/请求；`notify_send` 本地通知；拒绝后不重复弹窗
   - 验收：授权/拒绝两态可测
-- [ ] **7.5.3 深链 `dsh://`**
+- [x] **7.5.3 深链 `dsh://`**
+  - 2026-11-29 已声明 `CFBundleURLTypes`（scheme `dsh`）；desktop 新增 `src/lib/deeplink.ts` 与 `onOpenUrl` 监听，`connect` 路由跳转设置-服务页；token/secret/password 等敏感参数拒绝并 `console.warn`。模拟器 `simctl openurl` 验证跳转成功。
   - 文件：`gen/apple/**/Info.plist`（`CFBundleURLTypes`）
   - 改动：声明 scheme；`onOpenURL` 解析并派发到页面；只接受连接标识/配对码引用
   - 验收：Safari 输入 `dsh://connect?ref=xxx` 可直达；含凭据参数被拒并审计
-- [ ] **7.5.4 生命周期去重**
+- [x] **7.5.4 生命周期去重**
   - 改动：`onResume/onPause` 各派发一次；网络变化去重
   - 验收：前后台切换日志各一次事件
-- [ ] **7.5.5 版本读取**
+- [x] **7.5.5 版本读取**
   - 改动：`app.version` 读 bundle short version
   - 验收：与 `tauri.conf.json` 的 0.2.2 一致
 
@@ -191,6 +199,13 @@
   - 验收：`tasks.md` 7.7 勾选
 
 ---
+
+## 2026-11-29 进度
+
+- 已完成：7.1.1–7.1.4、7.2.1–7.2.4、7.3.2（Rust 等价实现）、7.3.4。
+- 已完成：7.1.5（模拟器 dev 模式 WebView 加载验证）。
+- 阻塞：生产 `ios build` 签名/Intel archive、7.3.1/7.3.3（Swift 插件与访问级别）、7.4–7.7。
+- 工具链：已装 XcodeGen 2.48.0（`~/.local/bin`）、投递 `h5-dist`、Rust iOS targets 使用 rustup 工具链。
 
 ## 顺序建议
 

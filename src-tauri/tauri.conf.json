@@ -4,10 +4,19 @@
   "version": "0.2.2",
   "identifier": "net.linlan.dsh",
   "build": {
-    "frontendDist": "../h5-dist"
+    "frontendDist": "../h5-dist",
+    "devUrl": "http://127.0.0.1:1430"
   },
   "app": {
-    "windows": [],
+    "windows": [
+      {
+        "label": "main",
+        "title": "DSH Mobile",
+        "width": 390,
+        "height": 844,
+        "resizable": false
+      }
+    ],
     "security": {
       "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://127.0.0.1:* http://localhost:* https:; font-src 'self' data:"
     }
@@ -21,6 +30,10 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "iOS": {
+      "minimumSystemVersion": "15.0",
+      "infoPlist": "Info.plist"
+    }
   }
 }

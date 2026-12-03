@@ -156,6 +156,16 @@ docs/
 - 附录：能力矩阵、UI 复用、legacy、调试规格。
 - `docs/specs/`：长期规划，不随版本改动。
 
+## 3.16 移动端 UI 重设计（iOS / Apple HIG）
+
+> 完整计划见同目录 `ui-redesign-plan.md`；高保真预览见 `appendix/ui-preview.html` / `appendix/ui-preview-hig.png`（浅色 4 屏 + 深色 2 屏 + 设计规范摘录）。
+
+- **导航**：底部 3 Tab（对话/数字人/设置）+ NavigationBar（44pt）；设置以 Tab + 二级页替代桌面侧栏入口。
+- **布局壳组件**（布局层，不含业务）：`MobileTabBar`、`MobileNavBar`、`MobileListSection`、`MobileListRow`、`MobileSheet`、`MobileComposerBar`、`MobileSwipeActions`、`MobileSegmented`。
+- **设计令牌**：SF Pro 动态字体、语义色（systemBackground/label/separator/systemBlue）、8pt 网格、16pt 边距、12/16pt 圆角、44×44pt 触摸目标、安全区与键盘避让。
+- **切换方式**：复用 `is_mobile_shell()` + `@media (max-width: 480px)`；移动端渲染 `MobileShell`，桌面端保持现有三段式；不引入第二套 UI 栈。
+- **分期**：P0 令牌+导航骨架 → P1 对话 → P2 设置 → P3 数字人/审批 → P4 深色/动态字体/VoiceOver/转场；任务见 `tasks.md` §8。
+
 ---
 
 # 四、选型与约束

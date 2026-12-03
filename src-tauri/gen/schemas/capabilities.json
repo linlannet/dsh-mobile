@@ -1,0 +1,1 @@
+{"mobile":{"identifier":"mobile","description":"移动端最小权限：本地资源、HTTP、剪贴板、通知、深链、系统信息","local":true,"windows":["main"],"webviews":["main"],"permissions":["core:default","http:default","clipboard-manager:default","notification:default","deep-link:default","os:default","core:window:allow-start-dragging"],"platforms":["android","iOS"]}}

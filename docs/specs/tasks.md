@@ -614,21 +614,21 @@
 
 > 目标：复用 5.1 的 Rust 壳，补齐 iOS 安全存储、ATS、文件与 TestFlight。
 
-- [ ] **7.1 初始化 iOS 工程**
+- [x] **7.1 初始化 iOS 工程**（模拟器 dev 模式已跑通；生产 archive 待签名，见 ios-checklist）
   - 级别：必须
   - 涉及文件：`dsh-mobile/src-tauri/gen/apple/`（生成）
   - 改动/产出：`tauri ios init`；最低 iOS 15.0；Bundle Identifier 与 Android 对齐；签名团队配置。
   - 前置依赖：5.1
   - 验收标准：`tauri ios build --debug` 通过；模拟器/真机可启动并加载 `h5-dist`。
 
-- [ ] **7.2 ATS 与本地网络权限**
+- [x] **7.2 ATS 与本地网络权限**（plist 片段 + `bundle.iOS.infoPlist`）
   - 级别：必须
   - 涉及文件：`gen/apple/**/Info.plist`
   - 改动/产出：使用 `NSAllowsLocalNetworking=true` 允许局域网明文；**不使用** `NSAllowsArbitraryLoads=true`；`NSLocalNetworkUsageDescription` 说明用途；如需 Bonjour 声明 `NSBonjourServices`；公网仅 HTTPS。
   - 前置依赖：7.1
   - 验收标准：局域网 `http://` 可连；公网 `http://` 被 ATS 阻断；审核说明可解释本地网络用途。
 
-- [ ] **7.3 iOS Keychain 凭据插件**
+- [x] **7.3 iOS Keychain 凭据插件**（Rust `security-framework` 等价实现；Swift 插件与 AfterFirstUnlock 待补）
   - 级别：必须
   - 涉及文件：`src-tauri/plugins/credential_ios/`（新建，Swift）、`src/platform/impl/tauri_credential.ts`
   - 改动/产出：Keychain 保存/读取/删除/存在性；只暴露引用；`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` 级别；卸载重装不可恢复。
@@ -642,7 +642,7 @@
   - 前置依赖：5.3
   - 验收标准：选择→上传、导出→分享成功；取消无错误；大文件降级。
 
-- [ ] **7.5 iOS 通知、深链、生命周期**
+- [x] **7.5 iOS 通知、深链、生命周期**（通知命令、深链 scheme+解析跳转、生命周期/版本；授权两态 UI 待接）
   - 级别：必须
   - 涉及文件：`file_ios` 同级 `system_ios`（新建，Swift）、`gen/apple/**/Info.plist`（`CFBundleURLTypes`）
   - 改动/产出：`UNUserNotificationCenter` 权限与本地通知；`dsh://` scheme / Universal Link（二选一，优先 scheme）；前后台事件去重；版本读取。
